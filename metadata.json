@@ -1,0 +1,6 @@
+{
+  "name": "StereoMaster AI",
+  "description": "Professional AI-powered mono-to-stereo audio converter, spatializer, restoration suite, and mastering studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
