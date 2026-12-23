@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Upload, X } from 'lucide-react';
+import { AlertCircle, Moon, Sun, Upload, X } from 'lucide-react';
 import { type ChannelMonitorMode, WebAudioStudioEngine } from './audio/webAudioEngine';
 import { BatchView } from './components/BatchView';
 import { DashboardView } from './components/DashboardView';
@@ -27,6 +27,7 @@ type AppView = 'dashboard' | 'studio' | 'batch' | 'export';
 
 const HISTORY_STORAGE_KEY = 'stereomaster_history_v1';
 const CUSTOM_PRESETS_KEY = 'ai_stereo_studio_custom_presets_v1';
+const THEME_STORAGE_KEY = 'stereomaster_theme';
 const SUPPORTED_RATES: SampleRateOption[] = [44100, 48000, 88200, 96000];
 const MAX_PROJECT_FILE_BYTES = 20 * 1024 * 1024;
 const AUDIO_FILE_EXTENSIONS = new Set([
@@ -177,6 +178,13 @@ function mergeDuetStemEdits(fresh: StemChannel[], previous: StemChannel[]): Stem
 
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('dashboard');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [samples, setSamples] = useState<SampleTrackInfo[]>([]);
   const [currentAnalysis, setCurrentAnalysis] = useState<AudioAnalysis | null>(null);
   const [profile, setProfile] = useState<ProcessingProfile>({ ...DEFAULT_PROFILE });
@@ -230,6 +238,15 @@ export default function App() {
   }
 
   const headerFileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore storage failure
+    }
+  }, [theme]);
 
   useEffect(() => {
     fetchJson<{ samples?: SampleTrackInfo[] }>('/api/samples')
@@ -747,14 +764,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-[#E6EDF3] flex flex-col">
-      {/* Top Navigation Bar (Strict 3-Zone Contract) */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0B0E14]/95 backdrop-blur-sm">
-        <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+    <div className="min-h-screen bg-transparent text-ink flex flex-col">
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-md">
+        <div className="h-[2px] w-full bg-gradient-to-r from-amber-500 via-rose-500 to-sky-500" />
+        <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
           <button
             type="button"
             onClick={() => setActiveView('dashboard')}
-            className="text-lg font-display font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-lg font-display font-bold tracking-tight bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 bg-clip-text text-transparent whitespace-nowrap shrink-0 cursor-pointer"
           >
             AI Stereo Studio
           </button>
@@ -774,19 +792,41 @@ export default function App() {
                   key={viewKey}
                   type="button"
                   onClick={() => setActiveView(viewKey)}
-                  className={`py-5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'border-amber-500 text-slate-50'
-                      : 'border-transparent text-slate-400 hover:text-slate-200'
+                      ? 'text-ink font-semibold'
+                      : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   {label}
+                  {active && (
+                    <span className="absolute left-0 right-0 bottom-0 h-[2.5px] rounded-t-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500" />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          <div className="shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line bg-well hover:border-amber-500/60 hover:bg-surface-elev text-ink-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-3.5 h-3.5 text-indigo-600" />
+                  <span className="hidden sm:inline">Dark</span>
+                </>
+              )}
+            </button>
             <input
               ref={headerFileInputRef}
               type="file"
@@ -807,7 +847,7 @@ export default function App() {
               type="button"
               disabled={isLoadingAudio}
               onClick={() => headerFileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-semibold text-xs shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               <Upload className="w-3.5 h-3.5" />
               {isLoadingAudio ? 'Loading...' : 'Load Audio'}
@@ -819,9 +859,9 @@ export default function App() {
       {/* Main Studio Content */}
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-6 py-6">
         {errorBanner && (
-          <div className="mb-5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-4 text-xs text-rose-200">
+          <div className="mb-5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 flex flex-wrap items-center justify-between gap-4 text-xs text-rose-800 dark:text-rose-200">
             <div className="flex items-center gap-2.5 min-w-0">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
               <span className="break-words">{errorBanner}</span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -845,7 +885,7 @@ export default function App() {
                   setPendingAudioFile(null);
                 }}
                 aria-label="Dismiss error"
-                className="text-rose-300 hover:text-white cursor-pointer"
+                className="text-rose-700 hover:text-rose-950 dark:text-rose-300 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

@@ -245,23 +245,23 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
   return (
     <div className="space-y-6">
       {/* AI Model Selector & 12-Step Separation Launcher */}
-      <div className="rounded-lg border border-slate-800 bg-[#0D1119] p-4 space-y-4">
+      <div className="rounded-lg border border-line bg-well p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-amber-400" />
-              <h3 className="text-sm font-semibold text-slate-100">
+              <Layers className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+              <h3 className="text-sm font-semibold text-ink">
                 AI Source Separation & Instrument Stem Engine
               </h3>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Separates vocals, tabla, drum kit, bass, acoustic/electric guitars, piano, flute, violin, and accompaniment into independent mixable channels.
             </p>
           </div>
 
           <div className="flex items-center gap-3 flex-wrap">
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
-              <Cpu className="w-3.5 h-3.5 text-sky-400" />
+            <div className="flex items-center gap-1.5 text-[11px] font-mono text-ink-muted">
+              <Cpu className="w-3.5 h-3.5 text-sky-700 dark:text-sky-400" />
               <span>{hardware.cudaGpu ? 'NVIDIA CUDA GPU Ready' : 'CPU Local Inference'}</span>
             </div>
 
@@ -269,7 +269,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
               type="button"
               disabled={isSeparating}
               onClick={() => onRunSeparation(selectedModelId)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-semibold text-xs shadow-sm transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               {isSeparating
@@ -283,7 +283,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
 
         {/* Local Model Directory Selector */}
         {models.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-slate-800/80">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-line">
             {models.map((m) => {
               const selected = selectedModelId === m.id;
               return (
@@ -294,18 +294,18 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                   className={`text-left rounded-lg border p-3 transition-colors cursor-pointer ${
                     selected
                       ? 'border-amber-500 bg-amber-500/10'
-                      : 'border-slate-800 bg-[#121620] hover:border-slate-700'
+                      : 'border-line bg-surface hover:border-line-strong'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-amber-400">{m.version}</span>
-                    <span className={m.availableLocally ? 'text-emerald-400' : 'text-slate-400'}>
+                    <span className="text-amber-700 dark:text-amber-400">{m.version}</span>
+                    <span className={m.availableLocally ? 'text-emerald-700 dark:text-emerald-400' : 'text-ink-muted'}>
                       {m.availableLocally ? 'Available Locally' : 'Desktop Package'}
                     </span>
                   </div>
-                  <div className="text-xs font-semibold text-slate-100 mt-1">{m.name}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">{m.architecture}</div>
-                  <div className="text-[11px] text-slate-500 mt-1">{m.statusNote}</div>
+                  <div className="text-xs font-semibold text-ink mt-1">{m.name}</div>
+                  <div className="text-[11px] text-ink-muted mt-0.5">{m.architecture}</div>
+                  <div className="text-[11px] text-ink-soft mt-1">{m.statusNote}</div>
                 </button>
               );
             })}
@@ -314,11 +314,11 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
       </div>
 
       {stems.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-700 bg-[#0D1119] p-8 text-center space-y-2">
-          <p className="text-sm font-medium text-slate-200">
+        <div className="rounded-lg border border-dashed border-line-strong bg-well p-8 text-center space-y-2">
+          <p className="text-sm font-medium text-ink-2">
             Click "Separate Into Instrument Stems" above to isolate vocals and instruments
           </p>
-          <p className="text-xs text-slate-400 max-w-lg mx-auto">
+          <p className="text-xs text-ink-muted max-w-lg mx-auto">
             Once separated, stems are cached locally so panning, volume, EQ, and L/R routing adjustments audition instantaneously without re-processing audio.
           </p>
         </div>
@@ -334,17 +334,17 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
             const v1Side = vocalRoutingConfig.swapLeftRight ? 'R' : 'L';
             const v2Side = vocalRoutingConfig.swapLeftRight ? 'L' : 'R';
             return (
-              <div className="rounded-lg border border-slate-800 bg-[#0D1119] p-4 space-y-3.5">
+              <div className="rounded-lg border border-line bg-well p-4 space-y-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Users className="w-4 h-4 text-amber-400 shrink-0" />
-                      <h3 className="text-xs font-semibold text-slate-100">
+                      <Users className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+                      <h3 className="text-xs font-semibold text-ink">
                         Auto Solo / Duet Vocal Routing
                       </h3>
                       <span
                         className={`text-[11px] font-mono ${
-                          duetActive ? 'text-emerald-400' : 'text-sky-400'
+                          duetActive ? 'text-emerald-700 dark:text-emerald-400' : 'text-sky-700 dark:text-sky-400'
                         }`}
                       >
                         {duetActive
@@ -352,7 +352,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           : 'Active: Solo Centered (Both Channels)'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-ink-muted">
                       {vocalRoutingAnalysis
                         ? `Detected: ${
                             vocalRoutingAnalysis.detectedType === 'duet' ? 'Duet (2 voices)' : 'Solo (1 voice)'
@@ -363,21 +363,21 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
 
                   {vocalRoutingAnalysis && (
                     <div className="flex items-center gap-3 text-[11px] font-mono tabular-nums flex-wrap">
-                      <span className="text-slate-400">
+                      <span className="text-ink-muted">
                         V1 ~{vocalRoutingAnalysis.vocalist1Hz} Hz · V2 ~{vocalRoutingAnalysis.vocalist2Hz} Hz
                       </span>
-                      <span className="text-slate-500">·</span>
-                      <span className="text-slate-400">
+                      <span className="text-ink-soft">·</span>
+                      <span className="text-ink-muted">
                         Overlap {vocalRoutingAnalysis.overlapPct}%
                       </span>
-                      <span className="text-slate-500">·</span>
+                      <span className="text-ink-soft">·</span>
                       <span
                         className={
                           conf >= 70
-                            ? 'text-emerald-400 font-semibold'
+                            ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
                             : conf >= 52
-                            ? 'text-amber-400 font-semibold'
-                            : 'text-rose-400 font-semibold'
+                            ? 'text-amber-700 dark:text-amber-400 font-semibold'
+                            : 'text-rose-700 dark:text-rose-400 font-semibold'
                         }
                       >
                         {conf}% Confidence
@@ -387,11 +387,11 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                 </div>
 
                 {/* Controls Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center pt-2 border-t border-slate-800/80">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center pt-2 border-t border-line">
                   {/* Auto / Solo / Duet Segmented Toggle */}
                   <div className="md:col-span-4 space-y-1">
-                    <div className="text-[10px] font-mono text-slate-400">Vocal Routing Mode</div>
-                    <div className="grid grid-cols-3 p-0.5 rounded-lg bg-[#121620] border border-slate-800 text-[11px]">
+                    <div className="text-[10px] font-mono text-ink-muted">Vocal Routing Mode</div>
+                    <div className="grid grid-cols-3 p-0.5 rounded-lg bg-surface border border-line text-[11px]">
                       {(
                         [
                           ['auto', 'Auto'],
@@ -406,7 +406,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           className={`py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
                             vocalRoutingConfig.mode === mKey
                               ? 'bg-amber-500 text-slate-950 font-semibold'
-                              : 'text-slate-300 hover:text-white'
+                              : 'text-ink-2 hover:text-ink'
                           }`}
                         >
                           {label}
@@ -417,9 +417,9 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
 
                   {/* Adjustable L/R Separation Width */}
                   <div className="md:col-span-3 space-y-1">
-                    <div className="flex justify-between text-[10px] font-mono text-slate-400">
+                    <div className="flex justify-between text-[10px] font-mono text-ink-muted">
                       <span>L/R Separation Width</span>
-                      <span className="text-amber-400 tabular-nums">
+                      <span className="text-amber-700 dark:text-amber-400 tabular-nums">
                         {duetActive ? `${vocalRoutingConfig.separationWidth}%` : '0% (Centre)'}
                       </span>
                     </div>
@@ -448,10 +448,10 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           swapLeftRight: !vocalRoutingConfig.swapLeftRight,
                         })
                       }
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-[#121620] hover:border-amber-500/60 text-[11px] font-medium text-slate-200 transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong bg-surface hover:border-amber-500/60 text-[11px] font-medium text-ink-2 transition-colors cursor-pointer disabled:opacity-40 whitespace-nowrap"
                       title="Swap Vocalist 1 and Vocalist 2 between Left and Right channels"
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5 text-amber-400" />
+                      <ArrowLeftRight className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                       Swap L / R
                     </button>
                   </div>
@@ -468,8 +468,8 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                       }
                       className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap ${
                         vocalRoutingConfig.centerBlendOverlaps
-                          ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-300'
-                          : 'border-slate-700 bg-[#121620] text-slate-300 hover:border-slate-600'
+                          ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                          : 'border-line-strong bg-surface text-ink-2 hover:border-emerald-500/50'
                       }`}
                       title="When both singers sing at the same time, blend overlapping lines safely to the center instead of hard spectral splitting"
                     >
@@ -534,7 +534,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                             if (e.key === 'ArrowRight') onSeek(Math.min(totalDur, currentTime + 2));
                             else if (e.key === 'ArrowLeft') onSeek(Math.max(0, currentTime - 2));
                           }}
-                          className={`relative h-3.5 w-full rounded bg-slate-900 border border-slate-800 overflow-hidden flex ${
+                          className={`relative h-3.5 w-full rounded bg-inset border border-line overflow-hidden flex ${
                             onSeek ? 'cursor-pointer' : ''
                           }`}
                           aria-label="Pre-planned vocal routing timeline (click to seek)"
@@ -550,7 +550,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                 ? 'bg-sky-500/80 hover:bg-sky-400/90'
                                 : seg.role === 'both'
                                 ? 'bg-amber-400/85 hover:bg-amber-300/95'
-                                : 'bg-slate-800/75 hover:bg-slate-700/80';
+                                : 'bg-surface-elev hover:bg-line';
                             const sideTag =
                               seg.role === 'instrumental'
                                 ? 'Wide'
@@ -565,7 +565,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                               <div
                                 key={seg.id}
                                 style={{ width: `${widthPct}%` }}
-                                className={`h-full border-r border-[#080B10]/55 last:border-r-0 transition-colors ${bg}`}
+                                className={`h-full border-r border-surface/70 last:border-r-0 transition-colors ${bg}`}
                                 title={`${formatCueTime(seg.startSec)}–${formatCueTime(seg.endSec)} · ${getCueRoleLabel(seg.role)} (${sideTag}) · ${seg.durationSec.toFixed(1)}s`}
                               />
                             );
@@ -573,13 +573,13 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           {totalDur > 0 && (
                             <div
                               style={{ left: `${playheadPct}%` }}
-                              className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_4px_rgba(255,255,255,0.85)] pointer-events-none"
+                              className="absolute top-0 bottom-0 w-0.5 bg-slate-900 dark:bg-white shadow-[0_0_4px_rgba(15,23,42,0.5)] dark:shadow-[0_0_4px_rgba(255,255,255,0.85)] pointer-events-none"
                             />
                           )}
                         </div>
                       ) : (
                         <div
-                          className="h-2.5 w-full rounded bg-slate-900 border border-slate-800 overflow-hidden flex"
+                          className="h-2.5 w-full rounded bg-inset border border-line overflow-hidden flex"
                           aria-label="Detected vocal activity timeline"
                         >
                           {vocalRoutingAnalysis.timeline.map((bin, i) => (
@@ -599,7 +599,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-ink-muted">
                         <div className="flex items-center gap-3 flex-wrap">
                           <span className="inline-flex items-center gap-1">
                             <span className="w-2 h-2 rounded-xs bg-emerald-500/80 inline-block" />
@@ -615,50 +615,50 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           </span>
                           {plan && (
                             <span className="inline-flex items-center gap-1">
-                              <span className="w-2 h-2 rounded-xs bg-slate-700 inline-block" />
+                              <span className="w-2 h-2 rounded-xs bg-slate-400 dark:bg-slate-400 dark:bg-slate-500 inline-block" />
                               Instrumental
                             </span>
                           )}
                         </div>
-                        <span className="text-slate-500 tabular-nums">
+                        <span className="text-ink-soft tabular-nums">
                           {vocalRoutingAnalysis.pitchGapSemitones} st register span
                         </span>
                       </div>
 
                       {plan && (
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] border-t border-slate-800/70">
-                          <div className="flex items-center gap-1.5 text-slate-300 font-mono text-[10px] tabular-nums flex-wrap">
-                            <Clock className="w-3 h-3 text-amber-400 shrink-0" />
-                            <span className="text-slate-200 font-semibold">Pre-Planned Cue Map:</span>
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] border-t border-line">
+                          <div className="flex items-center gap-1.5 text-ink-2 font-mono text-[10px] tabular-nums flex-wrap">
+                            <Clock className="w-3 h-3 text-amber-700 dark:text-amber-400 shrink-0" />
+                            <span className="text-ink-2 font-semibold">Pre-Planned Cue Map:</span>
                             <span>
                               {vocalCueCount} vocal {vocalCueCount === 1 ? 'cue' : 'cues'}
                             </span>
-                            <span className="text-slate-600">·</span>
+                            <span className="text-ink-soft">·</span>
                             <span>
                               {plan.plannedTransitions}{' '}
                               {plan.plannedTransitions === 1 ? 'transition' : 'transitions'}
                             </span>
-                            <span className="text-slate-600">·</span>
+                            <span className="text-ink-soft">·</span>
                             <span>
                               {plan.suppressedFlickers}{' '}
                               {plan.suppressedFlickers === 1 ? 'flicker' : 'flickers'} smoothed
                             </span>
-                            <span className="text-slate-600">·</span>
+                            <span className="text-ink-soft">·</span>
                             <span>{plan.crossfadeMs} ms cosine fade</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => setShowPlanTable((prev) => !prev)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-700 bg-[#121620] hover:border-amber-500/60 text-[10px] font-medium text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-line-strong bg-surface hover:border-amber-500/60 text-[10px] font-medium text-ink-2 transition-colors cursor-pointer whitespace-nowrap"
                           >
                             {showPlanTable ? (
                               <>
-                                <ChevronUp className="w-3 h-3 text-amber-400" />
+                                <ChevronUp className="w-3 h-3 text-amber-700 dark:text-amber-400" />
                                 Hide Timestamps
                               </>
                             ) : (
                               <>
-                                <ChevronDown className="w-3 h-3 text-amber-400" />
+                                <ChevronDown className="w-3 h-3 text-amber-700 dark:text-amber-400" />
                                 View Timestamps
                               </>
                             )}
@@ -667,16 +667,16 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                       )}
 
                       {plan && showPlanTable && (
-                        <div className="rounded-lg border border-slate-800 bg-[#121620] overflow-hidden">
-                          <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-800 bg-[#0B0E14]">
+                        <div className="rounded-lg border border-line bg-surface overflow-hidden">
+                          <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-line bg-inset">
                             <div className="inline-flex items-center gap-1 text-[11px]">
                               <button
                                 type="button"
                                 onClick={() => setPlanTab('vocals')}
                                 className={`px-2.5 py-1 rounded font-medium transition-colors cursor-pointer ${
                                   planTab === 'vocals'
-                                    ? 'bg-slate-800 text-amber-400'
-                                    : 'text-slate-400 hover:text-slate-200'
+                                    ? 'bg-surface-elev text-amber-700 dark:text-amber-400'
+                                    : 'text-ink-muted hover:text-ink-2'
                                 }`}
                               >
                                 Vocalist Cues ({plan.vocalSegments.length})
@@ -686,15 +686,15 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                 onClick={() => setPlanTab('instruments')}
                                 className={`px-2.5 py-1 rounded font-medium transition-colors cursor-pointer ${
                                   planTab === 'instruments'
-                                    ? 'bg-slate-800 text-amber-400'
-                                    : 'text-slate-400 hover:text-slate-200'
+                                    ? 'bg-surface-elev text-amber-700 dark:text-amber-400'
+                                    : 'text-ink-muted hover:text-ink-2'
                                 }`}
                               >
                                 Instrument Durations ({activeInstruments.length})
                               </button>
                             </div>
                             {onSeek && (
-                              <span className="text-[10px] text-slate-500 font-mono">
+                              <span className="text-[10px] text-ink-soft font-mono">
                                 Click any row or range to jump
                               </span>
                             )}
@@ -703,7 +703,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           <div className="max-h-52 overflow-y-auto">
                             {planTab === 'vocals' ? (
                               <table className="w-full text-left border-collapse text-[11px] font-mono tabular-nums">
-                                <thead className="sticky top-0 bg-[#121620] text-[10px] text-slate-400 border-b border-slate-800">
+                                <thead className="sticky top-0 bg-surface text-[10px] text-ink-muted border-b border-line">
                                   <tr>
                                     <th className="py-1.5 px-3 font-medium">Start – Stop</th>
                                     <th className="py-1.5 px-2 font-medium">Duration</th>
@@ -712,7 +712,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                     <th className="py-1.5 px-3 font-medium text-right">Avg Pitch</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/70">
+                                <tbody className="divide-y divide-line">
                                   {plan.vocalSegments.map((seg, idx) => {
                                     const isLast = idx === plan.vocalSegments.length - 1;
                                     const isActive =
@@ -725,19 +725,19 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                         ? 'bg-sky-500'
                                         : seg.role === 'both'
                                         ? 'bg-amber-400'
-                                        : 'bg-slate-600';
+                                        : 'bg-slate-400 dark:bg-slate-500';
                                     return (
                                       <tr
                                         key={seg.id}
                                         onClick={() => onSeek?.(seg.startSec)}
                                         className={`transition-colors ${
-                                          onSeek ? 'cursor-pointer hover:bg-slate-800/60' : ''
-                                        } ${isActive ? 'bg-amber-500/10 text-slate-100' : 'text-slate-300'}`}
+                                          onSeek ? 'cursor-pointer hover:bg-surface-elev' : ''
+                                        } ${isActive ? 'bg-amber-500/10 text-ink' : 'text-ink-2'}`}
                                       >
                                         <td className="py-1.5 px-3 whitespace-nowrap">
                                           {formatCueTime(seg.startSec)} – {formatCueTime(seg.endSec)}
                                         </td>
-                                        <td className="py-1.5 px-2 text-slate-400 whitespace-nowrap">
+                                        <td className="py-1.5 px-2 text-ink-muted whitespace-nowrap">
                                           {seg.durationSec.toFixed(1)}s
                                         </td>
                                         <td className="py-1.5 px-2 whitespace-nowrap font-sans">
@@ -746,10 +746,10 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                             {getCueRoleLabel(seg.role)}
                                           </span>
                                         </td>
-                                        <td className="py-1.5 px-2 whitespace-nowrap text-slate-300 font-sans">
+                                        <td className="py-1.5 px-2 whitespace-nowrap text-ink-2 font-sans">
                                           {getCueChannelLabel(seg.role)}
                                         </td>
-                                        <td className="py-1.5 px-3 text-right text-slate-400 whitespace-nowrap">
+                                        <td className="py-1.5 px-3 text-right text-ink-muted whitespace-nowrap">
                                           {seg.avgPitchHz > 0 ? `~${seg.avgPitchHz} Hz` : '—'}
                                         </td>
                                       </tr>
@@ -758,12 +758,12 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                 </tbody>
                               </table>
                             ) : activeInstruments.length === 0 ? (
-                              <div className="p-4 text-[11px] text-slate-400 text-center">
+                              <div className="p-4 text-[11px] text-ink-muted text-center">
                                 Instrument duration spans are recorded when full-track stem separation runs.
                               </div>
                             ) : (
                               <table className="w-full text-left border-collapse text-[11px] font-mono tabular-nums">
-                                <thead className="sticky top-0 bg-[#121620] text-[10px] text-slate-400 border-b border-slate-800">
+                                <thead className="sticky top-0 bg-surface text-[10px] text-ink-muted border-b border-line">
                                   <tr>
                                     <th className="py-1.5 px-3 font-medium">Instrument</th>
                                     <th className="py-1.5 px-2 font-medium">Channel</th>
@@ -771,7 +771,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                     <th className="py-1.5 px-3 font-medium">Timestamp Spans</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/70">
+                                <tbody className="divide-y divide-line">
                                   {activeInstruments.map((span) => {
                                     const chLabel =
                                       span.targetChannel === 'left'
@@ -781,19 +781,19 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                         : 'Centre';
                                     const chColor =
                                       span.targetChannel === 'left'
-                                        ? 'text-emerald-300'
+                                        ? 'text-emerald-800 dark:text-emerald-300'
                                         : span.targetChannel === 'right'
-                                        ? 'text-sky-300'
-                                        : 'text-amber-300';
+                                        ? 'text-sky-800 dark:text-sky-300'
+                                        : 'text-amber-800 dark:text-amber-300';
                                     return (
-                                      <tr key={span.stemId} className="align-top text-slate-300">
-                                        <td className="py-1.5 px-3 font-sans text-slate-200 whitespace-nowrap">
+                                      <tr key={span.stemId} className="align-top text-ink-2">
+                                        <td className="py-1.5 px-3 font-sans text-ink-2 whitespace-nowrap">
                                           {span.name}
                                         </td>
                                         <td className={`py-1.5 px-2 font-sans whitespace-nowrap ${chColor}`}>
                                           {chLabel}
                                         </td>
-                                        <td className="py-1.5 px-2 text-slate-400 whitespace-nowrap">
+                                        <td className="py-1.5 px-2 text-ink-muted whitespace-nowrap">
                                           {span.activePct}% ({span.totalActiveSec.toFixed(1)}s)
                                         </td>
                                         <td className="py-1.5 px-3">
@@ -804,7 +804,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                                 type="button"
                                                 disabled={!onSeek}
                                                 onClick={() => onSeek?.(r.startSec)}
-                                                className="px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700/80 hover:border-amber-500/60 text-[10px] text-slate-200 transition-colors cursor-pointer disabled:cursor-default"
+                                                className="px-1.5 py-0.5 rounded bg-surface-elev border border-line-strong hover:border-amber-500/60 text-[10px] text-ink-2 transition-colors cursor-pointer disabled:cursor-default"
                                                 title={`Jump to ${formatCueTime(r.startSec)}`}
                                               >
                                                 {formatRangeShort(r.startSec)}–{formatRangeShort(r.endSec)}
@@ -822,7 +822,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         </div>
                       )}
 
-                      <p className="text-[11px] text-slate-400 leading-relaxed pt-0.5">
+                      <p className="text-[11px] text-ink-muted leading-relaxed pt-0.5">
                         {vocalRoutingAnalysis.detectionNote}
                       </p>
                     </div>
@@ -833,19 +833,19 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
           })()}
 
           {/* Interactive Visual Stereo Field + L/R Channel Solo */}
-          <div className="rounded-lg border border-slate-800 bg-[#0D1119] p-4 space-y-4">
+          <div className="rounded-lg border border-line bg-well p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-xs font-semibold text-slate-200">
+                <h3 className="text-xs font-semibold text-ink-2">
                   Interactive Stereo Soundstage (Drag Instruments Between Left, Centre & Right)
                 </h3>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-[11px] text-ink-muted mt-0.5">
                   Solo vocal and bass stay centered (both channels); in Duet mode, Vocalist 1 and Vocalist 2 split Left & Right while tabla/strings sit Left and guitars/flute/high drums sit Right.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
-                <div className="inline-flex items-center p-0.5 rounded-lg bg-[#121620] border border-slate-800 text-[11px]">
+                <div className="inline-flex items-center p-0.5 rounded-lg bg-surface border border-line text-[11px]">
                   {(
                     [
                       ['left_solo', 'Left Channel Solo'],
@@ -860,7 +860,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                       className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                         monitorMode === modeKey
                           ? 'bg-amber-500 text-slate-950 font-semibold'
-                          : 'text-slate-300 hover:text-white'
+                          : 'text-ink-2 hover:text-ink'
                       }`}
                     >
                       <Headphones className="w-3 h-3 inline mr-1" />
@@ -872,7 +872,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                 <button
                   type="button"
                   onClick={resetBollywoodRouting}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-[#121620] hover:border-amber-500/60 text-[11px] text-slate-200 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface hover:border-amber-500/60 text-[11px] text-ink-2 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   Reset Auto Routing
@@ -885,19 +885,19 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
               ref={stageRef}
               onPointerMove={handleStagePointerMove}
               onPointerUp={handleStagePointerUp}
-              className="relative h-56 rounded-lg border border-slate-800 bg-[#080B10] overflow-hidden select-none"
+              className="relative h-56 rounded-lg border border-line bg-inset bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14),transparent_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.11),transparent_68%)] overflow-hidden select-none"
             >
               {/* 7 Pan Zone Grid Lines */}
               <div className="absolute inset-0 grid grid-cols-7 pointer-events-none">
                 {PAN_ZONES.map((z) => (
                   <div
                     key={z.label}
-                    className="border-r border-slate-800/60 last:border-r-0 flex flex-col justify-between p-2"
+                    className="border-r border-line last:border-r-0 flex flex-col justify-between p-2"
                   >
-                    <span className="text-[10px] font-mono text-slate-500 text-center">
+                    <span className="text-[10px] font-mono text-ink-soft text-center">
                       {z.label}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-600 text-center tabular-nums">
+                    <span className="text-[10px] font-mono text-ink-soft text-center tabular-nums">
                       {z.pan === 0 ? '0%' : z.pan < 0 ? `${Math.abs(z.pan)}% L` : `${z.pan}% R`}
                     </span>
                   </div>
@@ -922,20 +922,20 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                       left: `clamp(4px, calc(${leftPct}% - 48px), calc(100% - 100px))`,
                       top: `${rowY}px`,
                     }}
-                    className={`absolute w-[96px] px-2 py-1 rounded border text-[10px] font-medium truncate transition-shadow cursor-grab active:cursor-grabbing ${
+                    className={`absolute w-[96px] px-2 py-1 rounded border text-[10px] font-medium truncate shadow-xs transition-shadow cursor-grab active:cursor-grabbing ${
                       stem.mute
-                        ? 'border-slate-800 bg-slate-900/70 text-slate-500'
+                        ? 'border-line bg-inset/80 text-ink-soft'
                         : stem.id === 'vocalist_1'
-                        ? 'border-emerald-400/80 bg-emerald-500/25 text-emerald-100'
+                        ? 'border-emerald-500/70 bg-emerald-500/20 text-emerald-950 dark:text-emerald-100'
                         : stem.id === 'vocalist_2'
-                        ? 'border-sky-400/80 bg-sky-500/25 text-sky-100'
+                        ? 'border-sky-500/70 bg-sky-500/20 text-sky-950 dark:text-sky-100'
                         : stem.role === 'vocal' || stem.role === 'bass'
-                        ? 'border-amber-500/70 bg-amber-500/20 text-amber-200'
+                        ? 'border-amber-500/70 bg-amber-500/20 text-amber-950 dark:text-amber-100'
                         : stem.pan < -10
-                        ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200'
+                        ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'
                         : stem.pan > 10
-                        ? 'border-sky-500/60 bg-sky-500/15 text-sky-200'
-                        : 'border-slate-600 bg-slate-800/80 text-slate-200'
+                        ? 'border-sky-500/60 bg-sky-500/15 text-sky-900 dark:text-sky-200'
+                        : 'border-violet-500/50 bg-violet-500/15 text-violet-900 dark:text-violet-200'
                     }`}
                     title={`${label} · Pan: ${stem.pan}% · Confidence: ${stem.confidence}%`}
                   >
@@ -956,12 +956,12 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
           />
 
           {replaceError && (
-            <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200 flex items-center justify-between gap-3">
+            <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3">
               <span>{replaceError}</span>
               <button
                 type="button"
                 onClick={() => setReplaceError(null)}
-                className="text-rose-300 hover:text-white cursor-pointer"
+                className="text-rose-800 dark:text-rose-300 hover:text-ink cursor-pointer"
               >
                 Dismiss
               </button>
@@ -978,7 +978,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
               return (
                 <div
                   key={stem.id}
-                  className="rounded-lg border border-slate-800 bg-[#0D1119] p-3.5 space-y-3"
+                  className="rounded-lg border border-line bg-well p-3.5 space-y-3"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
                     {/* Stem Name, Confidence & Live Meter */}
@@ -1001,18 +1001,18 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                                 setEditingStemName(null);
                               }
                             }}
-                            className="bg-slate-900 border border-amber-500 rounded px-2 py-0.5 text-xs text-white w-36 focus:outline-none"
+                            className="bg-inset border border-amber-500 rounded px-2 py-0.5 text-xs text-ink w-36 focus:outline-none"
                           />
                         ) : (
                           <>
-                            <span className="text-xs font-semibold text-slate-100">
+                            <span className="text-xs font-semibold text-ink">
                               {displayName}
                             </span>
                             <button
                               type="button"
                               onClick={() => setEditingStemName(stem.id)}
                               title="Rename stem"
-                              className="text-slate-500 hover:text-slate-300 cursor-pointer"
+                              className="text-ink-soft hover:text-ink-2 cursor-pointer"
                             >
                               <Edit3 className="w-3 h-3" />
                             </button>
@@ -1025,27 +1025,27 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         <span
                           className={
                             stem.confidence >= 65
-                              ? 'text-emerald-400'
+                              ? 'text-emerald-700 dark:text-emerald-400'
                               : stem.confidence >= 35
-                              ? 'text-amber-400'
-                              : 'text-rose-400'
+                              ? 'text-amber-700 dark:text-amber-400'
+                              : 'text-rose-700 dark:text-rose-400'
                           }
                         >
                           {stem.confidence}% Conf.
                         </span>
                         {stem.confidence < 45 && (
                           <span
-                            className="text-slate-400 flex items-center gap-1 truncate"
+                            className="text-ink-muted flex items-center gap-1 truncate"
                             title={stem.confidenceNote}
                           >
-                            <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+                            <AlertTriangle className="w-3 h-3 text-amber-700 dark:text-amber-400 shrink-0" />
                             Low energy
                           </span>
                         )}
                       </div>
 
                       {/* Live Stem Level Meter */}
-                      <div className="h-1.5 w-full rounded bg-slate-900 overflow-hidden border border-slate-800">
+                      <div className="h-1.5 w-full rounded bg-inset overflow-hidden border border-line">
                         <div
                           className="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-[width] duration-75"
                           style={{ width: `${Math.round(meterLevel * 100)}%` }}
@@ -1055,9 +1055,9 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
 
                     {/* Pan Control + L/R Channel Contribution */}
                     <div className="lg:col-span-4 space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-slate-400">
+                      <div className="flex justify-between text-[11px] font-mono text-ink-muted">
                         <span>L {leftPct}%</span>
-                        <span className="text-amber-400 tabular-nums">
+                        <span className="text-amber-700 dark:text-amber-400 tabular-nums">
                           {stem.pan === 0
                             ? 'Centre'
                             : stem.pan < 0
@@ -1080,9 +1080,9 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
 
                     {/* Volume Fader */}
                     <div className="lg:col-span-2 space-y-1">
-                      <div className="flex justify-between text-[11px] font-mono text-slate-400">
+                      <div className="flex justify-between text-[11px] font-mono text-ink-muted">
                         <span>Vol</span>
-                        <span className="text-slate-200 tabular-nums">{stem.volume}%</span>
+                        <span className="text-ink-2 tabular-nums">{stem.volume}%</span>
                       </div>
                       <input
                         type="range"
@@ -1103,8 +1103,8 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         onClick={() => updateStem(stem.id, { mute: !stem.mute })}
                         className={`px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${
                           stem.mute
-                            ? 'border-rose-500 bg-rose-500/20 text-rose-300'
-                            : 'border-slate-700 bg-slate-900 text-slate-300'
+                            ? 'border-rose-500 bg-rose-500/20 text-rose-800 dark:text-rose-300'
+                            : 'border-line-strong bg-inset text-ink-2'
                         }`}
                         title="Mute stem"
                       >
@@ -1115,8 +1115,8 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         onClick={() => updateStem(stem.id, { solo: !stem.solo })}
                         className={`px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${
                           stem.solo
-                            ? 'border-amber-500 bg-amber-500/20 text-amber-300'
-                            : 'border-slate-700 bg-slate-900 text-slate-300'
+                            ? 'border-amber-500 bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                            : 'border-line-strong bg-inset text-ink-2'
                         }`}
                         title="Solo stem"
                       >
@@ -1127,8 +1127,8 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         onClick={() => updateStem(stem.id, { phaseInvert: !stem.phaseInvert })}
                         className={`px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${
                           stem.phaseInvert
-                            ? 'border-sky-500 bg-sky-500/20 text-sky-300'
-                            : 'border-slate-700 bg-slate-900 text-slate-300'
+                            ? 'border-sky-500 bg-sky-500/20 text-sky-800 dark:text-sky-300'
+                            : 'border-line-strong bg-inset text-ink-2'
                         }`}
                         title="Invert phase (Ø)"
                       >
@@ -1139,8 +1139,8 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                         onClick={() => setExpandedFxStem(fxOpen ? null : stem.id)}
                         className={`px-2 py-1 rounded text-[11px] border inline-flex items-center gap-1 cursor-pointer ${
                           fxOpen
-                            ? 'border-amber-500 bg-amber-500/15 text-amber-300'
-                            : 'border-slate-700 bg-slate-900 text-slate-300'
+                            ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                            : 'border-line-strong bg-inset text-ink-2'
                         }`}
                         title="Per-stem EQ, Reverb, Delay, Gain, Width, Denoise"
                       >
@@ -1153,7 +1153,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                           replaceTargetRef.current = stem.id;
                           replaceInputRef.current?.click();
                         }}
-                        className="p-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 cursor-pointer"
+                        className="p-1.5 rounded border border-line-strong bg-inset text-ink-2 hover:border-sky-500/60 cursor-pointer"
                         title="Replace / Import custom stem audio"
                       >
                         <FolderUp className="w-3.5 h-3.5" />
@@ -1161,7 +1161,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
                       <button
                         type="button"
                         onClick={() => onExportSingleStem(stem.id)}
-                        className="p-1.5 rounded border border-slate-700 bg-slate-900 text-slate-300 hover:border-amber-500/60 cursor-pointer"
+                        className="p-1.5 rounded border border-line-strong bg-inset text-ink-2 hover:border-amber-500/60 cursor-pointer"
                         title="Export this stem individually"
                       >
                         <Download className="w-3.5 h-3.5" />
@@ -1171,7 +1171,7 @@ export const StemMixerAndStage: React.FC<StemMixerAndStageProps> = ({
 
                   {/* Expandable Independent Per-Stem FX Strip */}
                   {fxOpen && (
-                    <div className="pt-3 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-[11px]">
+                    <div className="pt-3 border-t border-line grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-[11px]">
                       <MiniFxSlider
                         label="Gain (dB)"
                         value={stem.gainDb}
@@ -1265,10 +1265,10 @@ const MiniFxSlider: React.FC<{
   unit: string;
   onChange: (v: number) => void;
 }> = ({ label, value, min, max, step, unit, onChange }) => (
-  <div className="rounded bg-[#121620] border border-slate-800/80 p-2 space-y-1">
+  <div className="rounded bg-surface border border-line p-2 space-y-1">
     <div className="flex justify-between font-mono text-[10px]">
-      <span className="text-slate-400">{label}</span>
-      <span className="text-amber-400 tabular-nums">
+      <span className="text-ink-muted">{label}</span>
+      <span className="text-amber-700 dark:text-amber-400 tabular-nums">
         {value}
         {unit}
       </span>

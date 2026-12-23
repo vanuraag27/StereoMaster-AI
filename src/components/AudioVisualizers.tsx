@@ -2,6 +2,23 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { LiveTelemetry, WebAudioStudioEngine } from '../audio/webAudioEngine';
 import type { AudioAnalysis, ProcessingProfile } from '../types/audio';
 
+function useIsDarkTheme(): boolean {
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : true
+  );
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setIsDark(root.classList.contains('dark'));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return isDark;
+}
+
 interface DualWaveformProps {
   analysis: AudioAnalysis;
   engine: WebAudioStudioEngine;
@@ -29,6 +46,7 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [dragging, setDragging] = useState(false);
   const dragStartSecRef = useRef<number | null>(null);
+  const isDark = useIsDarkTheme();
 
   useEffect(() => {
     let rafId = 0;
@@ -50,8 +68,8 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Background grid
-      ctx.fillStyle = '#0D1119';
+      // Background
+      ctx.fillStyle = isDark ? '#0B1120' : '#F8FAFF';
       ctx.fillRect(0, 0, w, h);
 
       const midTop = h * 0.25;
@@ -59,14 +77,14 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
       const ampScale = h * 0.21;
 
       // Subtle center divider & zero-crossing baselines
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.2)';
       ctx.lineWidth = dpr;
       ctx.beginPath();
       ctx.moveTo(0, h * 0.5);
       ctx.lineTo(w, h * 0.5);
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(71, 85, 105, 0.1)';
       ctx.beginPath();
       ctx.moveTo(0, midTop);
       ctx.lineTo(w, midTop);
@@ -79,9 +97,9 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
       if (loopEnabled && loopEnd > loopStart) {
         const x1 = (loopStart / duration) * w;
         const x2 = (loopEnd / duration) * w;
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.11)';
+        ctx.fillStyle = isDark ? 'rgba(245, 158, 11, 0.13)' : 'rgba(245, 158, 11, 0.16)';
         ctx.fillRect(x1, 0, x2 - x1, h);
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+        ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.65)' : 'rgba(217, 119, 6, 0.75)';
         ctx.lineWidth = dpr;
         ctx.beginPath();
         ctx.moveTo(x1, 0);
@@ -106,37 +124,37 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
         const pR = Math.max(0.02, rightPeaks[i] ?? pL);
         const isPassed = x <= playheadX;
 
-        // Left channel (top)
+        // Left channel (top — warm amber / orange)
         const hL = pL * ampScale;
         ctx.fillStyle = bypassOriginal
           ? isPassed
-            ? '#94A3B8'
-            : '#475569'
+            ? isDark ? '#94A3B8' : '#475569'
+            : isDark ? '#475569' : '#94A3B8'
           : isPassed
-          ? '#F59E0B'
-          : 'rgba(245, 158, 11, 0.45)';
+          ? isDark ? '#F59E0B' : '#D97706'
+          : isDark ? 'rgba(245, 158, 11, 0.45)' : 'rgba(245, 158, 11, 0.52)';
         ctx.fillRect(x, midTop - hL, barWidth, hL * 2);
 
-        // Right channel (bottom)
+        // Right channel (bottom — electric sky / cyan)
         const hR = pR * ampScale;
         ctx.fillStyle = bypassOriginal
           ? isPassed
-            ? '#94A3B8'
-            : '#475569'
+            ? isDark ? '#94A3B8' : '#475569'
+            : isDark ? '#475569' : '#94A3B8'
           : isPassed
-          ? '#38BDF8'
-          : 'rgba(56, 189, 248, 0.45)';
+          ? isDark ? '#38BDF8' : '#0284C7'
+          : isDark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(14, 165, 233, 0.48)';
         ctx.fillRect(x, midBot - hR, barWidth, hR * 2);
       }
 
       // Channel labels inside canvas
-      ctx.font = `${11 * dpr}px "JetBrains Mono", monospace`;
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
+      ctx.font = `600 ${11 * dpr}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = isDark ? 'rgba(226, 232, 240, 0.72)' : 'rgba(15, 23, 42, 0.72)';
       ctx.fillText('L', 8 * dpr, 16 * dpr);
       ctx.fillText('R', 8 * dpr, h * 0.5 + 16 * dpr);
 
       // Playhead line
-      ctx.strokeStyle = '#F8FAFC';
+      ctx.strokeStyle = isDark ? '#F8FAFC' : '#0F172A';
       ctx.lineWidth = 1.5 * dpr;
       ctx.beginPath();
       ctx.moveTo(playheadX, 0);
@@ -153,7 +171,7 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
       rafId = requestAnimationFrame(draw);
     }
     return () => cancelAnimationFrame(rafId);
-  }, [analysis, engine, isPlaying, bypassOriginal, loopEnabled, loopStart, loopEnd]);
+  }, [analysis, engine, isPlaying, bypassOriginal, loopEnabled, loopStart, loopEnd, isDark]);
 
   const pointerToSec = (clientX: number): number => {
     const canvas = canvasRef.current;
@@ -191,7 +209,7 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
   };
 
   return (
-    <div className="relative w-full h-44 rounded-lg border border-slate-800 overflow-hidden bg-[#0D1119]">
+    <div className="relative w-full h-44 rounded-lg border border-line overflow-hidden bg-well">
       <canvas
         ref={canvasRef}
         onPointerDown={handlePointerDown}
@@ -200,7 +218,7 @@ export const DualWaveformDisplay: React.FC<DualWaveformProps> = ({
         className="w-full h-full cursor-crosshair block"
         aria-label="Dual channel audio waveform editor. Click to seek or drag to select loop region."
       />
-      <div className="pointer-events-none absolute top-2 right-3 text-[11px] font-mono text-slate-400">
+      <div className="pointer-events-none absolute top-2 right-3 text-[11px] font-mono text-ink-muted">
         Click to seek · Drag to select loop
       </div>
     </div>
@@ -220,6 +238,7 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
 }) => {
   const specCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const vecCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const isDark = useIsDarkTheme();
   const [readout, setReadout] = useState<{
     leftPeakDb: number;
     rightPeakDb: number;
@@ -240,8 +259,8 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
 
     const renderFrame = () => {
       const telemetry: LiveTelemetry | null = engine.getTelemetry();
-      drawSpectrum(specCanvasRef.current, telemetry, bypassOriginal);
-      drawVectorscope(vecCanvasRef.current, telemetry, bypassOriginal);
+      drawSpectrum(specCanvasRef.current, telemetry, bypassOriginal, isDark);
+      drawVectorscope(vecCanvasRef.current, telemetry, bypassOriginal, isDark);
 
       frameTick++;
       if (telemetry && frameTick % 4 === 0) {
@@ -264,7 +283,7 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
       rafId = requestAnimationFrame(renderFrame);
     }
     return () => cancelAnimationFrame(rafId);
-  }, [engine, isPlaying, bypassOriginal]);
+  }, [engine, isPlaying, bypassOriginal, isDark]);
 
   const dbToPct = (db: number) => Math.max(0, Math.min(100, ((db + 60) / 60) * 100));
   const corrPct = ((readout.correlation + 1) / 2) * 100;
@@ -272,40 +291,40 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
       {/* Frequency Spectrum Analyzer */}
-      <div className="lg:col-span-7 bg-[#121620] border border-slate-800/90 rounded-lg p-3.5">
+      <div className="studio-card lg:col-span-7 bg-surface border border-line rounded-xl p-3.5">
         <div className="flex items-center justify-between mb-2.5">
-          <h3 className="text-xs font-semibold tracking-wide text-slate-200">
+          <h3 className="text-xs font-semibold tracking-wide text-ink">
             Real-Time Frequency Spectrum (20 Hz – 20 kHz)
           </h3>
-          <div className="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center gap-3 text-[11px] font-mono text-ink-muted">
             <span className="flex items-center gap-1.5">
               <span className="inline-block w-2.5 h-0.5 bg-slate-500" />
               Original
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block w-2.5 h-0.5 bg-amber-400" />
+              <span className="inline-block w-2.5 h-0.5 bg-amber-500" />
               Active Output
             </span>
           </div>
         </div>
-        <div className="h-44 w-full rounded bg-[#0B0E14] border border-slate-800/80 overflow-hidden">
+        <div className="h-44 w-full rounded-lg bg-well border border-line overflow-hidden">
           <canvas ref={specCanvasRef} className="w-full h-full block" />
         </div>
       </div>
 
       {/* Stereo Vectorscope & L/R Correlation Meters */}
-      <div className="lg:col-span-5 bg-[#121620] border border-slate-800/90 rounded-lg p-3.5 flex flex-col justify-between">
+      <div className="studio-card lg:col-span-5 bg-surface border border-line rounded-xl p-3.5 flex flex-col justify-between">
         <div className="flex items-center justify-between mb-2.5">
-          <h3 className="text-xs font-semibold tracking-wide text-slate-200">
+          <h3 className="text-xs font-semibold tracking-wide text-ink">
             Stereo Vectorscope & Phase Meter
           </h3>
-          <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+          <span className="text-[11px] font-mono text-sky-700 dark:text-sky-400 tabular-nums">
             Width ~{readout.widthEst}%
           </span>
         </div>
 
         <div className="grid grid-cols-12 gap-3 items-stretch flex-1">
-          <div className="col-span-6 h-44 rounded bg-[#0B0E14] border border-slate-800/80 overflow-hidden">
+          <div className="col-span-6 h-44 rounded-lg bg-well border border-line overflow-hidden">
             <canvas ref={vecCanvasRef} className="w-full h-full block" />
           </div>
 
@@ -313,13 +332,13 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
             {/* L/R Peak Meters */}
             <div className="space-y-2.5">
               <div>
-                <div className="flex justify-between text-[11px] font-mono text-slate-400 mb-1">
+                <div className="flex justify-between text-[11px] font-mono text-ink-muted mb-1">
                   <span>Left Peak</span>
-                  <span className="text-slate-200 tabular-nums">
+                  <span className="text-ink tabular-nums">
                     {readout.leftPeakDb <= -70 ? '-∞' : `${readout.leftPeakDb.toFixed(1)} dB`}
                   </span>
                 </div>
-                <div className="h-2 rounded-sm bg-slate-900 overflow-hidden border border-slate-800">
+                <div className="h-2 rounded-sm bg-inset overflow-hidden border border-line">
                   <div
                     className="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-[width] duration-75"
                     style={{ width: `${dbToPct(readout.leftPeakDb)}%` }}
@@ -328,13 +347,13 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
               </div>
 
               <div>
-                <div className="flex justify-between text-[11px] font-mono text-slate-400 mb-1">
+                <div className="flex justify-between text-[11px] font-mono text-ink-muted mb-1">
                   <span>Right Peak</span>
-                  <span className="text-slate-200 tabular-nums">
+                  <span className="text-ink tabular-nums">
                     {readout.rightPeakDb <= -70 ? '-∞' : `${readout.rightPeakDb.toFixed(1)} dB`}
                   </span>
                 </div>
-                <div className="h-2 rounded-sm bg-slate-900 overflow-hidden border border-slate-800">
+                <div className="h-2 rounded-sm bg-inset overflow-hidden border border-line">
                   <div
                     className="h-full bg-gradient-to-r from-emerald-500 via-sky-400 to-rose-500 transition-[width] duration-75"
                     style={{ width: `${dbToPct(readout.rightPeakDb)}%` }}
@@ -344,28 +363,30 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
             </div>
 
             {/* Phase Correlation Bar */}
-            <div className="pt-2 border-t border-slate-800/80">
+            <div className="pt-2 border-t border-line">
               <div className="flex justify-between text-[11px] font-mono mb-1">
-                <span className="text-slate-400">Phase Corr.</span>
+                <span className="text-ink-muted">Phase Corr.</span>
                 <span
-                  className={`tabular-nums font-medium ${
-                    readout.correlation < 0 ? 'text-rose-400' : 'text-emerald-400'
+                  className={`tabular-nums font-semibold ${
+                    readout.correlation < 0
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
                   {readout.correlation >= 0 ? '+' : ''}
                   {readout.correlation.toFixed(2)}
                 </span>
               </div>
-              <div className="relative h-2.5 rounded-sm bg-slate-900 border border-slate-800">
-                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-slate-600" />
+              <div className="relative h-2.5 rounded-sm bg-inset border border-line">
+                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-line-strong" />
                 <div
                   className={`absolute top-0.5 bottom-0.5 w-2 rounded-xs transition-[left] duration-75 ${
-                    readout.correlation < 0 ? 'bg-rose-500' : 'bg-emerald-400'
+                    readout.correlation < 0 ? 'bg-rose-500' : 'bg-emerald-500'
                   }`}
                   style={{ left: `calc(${corrPct}% - 4px)` }}
                 />
               </div>
-              <div className="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+              <div className="flex justify-between text-[10px] font-mono text-ink-soft mt-1">
                 <span>-1 Out</span>
                 <span>0 Wide</span>
                 <span>+1 Mono</span>
@@ -374,8 +395,14 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
 
             {/* Limiter / Clip indicator */}
             <div className="flex items-center justify-between text-[11px] font-mono pt-1">
-              <span className="text-slate-400">Peak Guard</span>
-              <span className={readout.clipping ? 'text-rose-400 font-semibold' : 'text-emerald-400'}>
+              <span className="text-ink-muted">Peak Guard</span>
+              <span
+                className={
+                  readout.clipping
+                    ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                    : 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                }
+              >
                 {readout.clipping ? 'CLIP' : 'SAFE'}
               </span>
             </div>
@@ -389,7 +416,8 @@ export const AnalyzersPanel: React.FC<AnalyzersPanelProps> = ({
 function drawSpectrum(
   canvas: HTMLCanvasElement | null,
   telemetry: LiveTelemetry | null,
-  bypassOriginal: boolean
+  bypassOriginal: boolean,
+  isDark: boolean
 ) {
   if (!canvas) return;
   const dpr = window.devicePixelRatio || 1;
@@ -403,15 +431,15 @@ function drawSpectrum(
 
   const w = canvas.width;
   const h = canvas.height;
-  ctx.fillStyle = '#0B0E14';
+  ctx.fillStyle = isDark ? '#0B1120' : '#F8FAFF';
   ctx.fillRect(0, 0, w, h);
 
   // Frequency grid lines
   const gridFreqs = [60, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+  ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.1)' : 'rgba(71, 85, 105, 0.14)';
   ctx.lineWidth = dpr;
   ctx.font = `${10 * dpr}px "JetBrains Mono", monospace`;
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+  ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.6)' : 'rgba(71, 85, 105, 0.72)';
 
   for (const freq of gridFreqs) {
     const x = ((Math.log10(freq) - Math.log10(20)) / (Math.log10(20000) - Math.log10(20))) * w;
@@ -425,7 +453,7 @@ function drawSpectrum(
 
   if (!telemetry) return;
 
-  const drawCurve = (bins: Uint8Array, strokeColor: string, fillColor?: string) => {
+  const drawCurve = (bins: Uint8Array, strokeColor: string | CanvasGradient, fillColor?: string | CanvasGradient) => {
     const n = bins.length;
     ctx.beginPath();
     const plotH = h - 18 * dpr;
@@ -439,7 +467,7 @@ function drawSpectrum(
       else ctx.lineTo(px, y);
     }
     ctx.strokeStyle = strokeColor;
-    ctx.lineWidth = 1.6 * dpr;
+    ctx.lineWidth = 1.75 * dpr;
     ctx.stroke();
 
     if (fillColor) {
@@ -451,18 +479,33 @@ function drawSpectrum(
     }
   };
 
-  drawCurve(telemetry.freqDry, 'rgba(148, 163, 184, 0.45)');
-  drawCurve(
-    telemetry.freqMaster,
-    bypassOriginal ? '#94A3B8' : '#F59E0B',
-    bypassOriginal ? 'rgba(148, 163, 184, 0.10)' : 'rgba(245, 158, 11, 0.14)'
-  );
+  drawCurve(telemetry.freqDry, isDark ? 'rgba(148, 163, 184, 0.45)' : 'rgba(100, 116, 139, 0.45)');
+
+  if (bypassOriginal) {
+    drawCurve(
+      telemetry.freqMaster,
+      isDark ? '#94A3B8' : '#475569',
+      isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(71, 85, 105, 0.12)'
+    );
+  } else {
+    const strokeGrad = ctx.createLinearGradient(0, 0, w, 0);
+    strokeGrad.addColorStop(0, isDark ? '#F59E0B' : '#D97706');
+    strokeGrad.addColorStop(0.5, isDark ? '#FB7185' : '#E11D48');
+    strokeGrad.addColorStop(1, isDark ? '#38BDF8' : '#0284C7');
+
+    const fillGrad = ctx.createLinearGradient(0, 0, w, 0);
+    fillGrad.addColorStop(0, isDark ? 'rgba(245, 158, 11, 0.18)' : 'rgba(245, 158, 11, 0.2)');
+    fillGrad.addColorStop(0.5, isDark ? 'rgba(244, 63, 94, 0.14)' : 'rgba(244, 63, 94, 0.14)');
+    fillGrad.addColorStop(1, isDark ? 'rgba(56, 189, 248, 0.18)' : 'rgba(14, 165, 233, 0.18)');
+    drawCurve(telemetry.freqMaster, strokeGrad, fillGrad);
+  }
 }
 
 function drawVectorscope(
   canvas: HTMLCanvasElement | null,
   telemetry: LiveTelemetry | null,
-  bypassOriginal: boolean
+  bypassOriginal: boolean,
+  isDark: boolean
 ) {
   if (!canvas) return;
   const dpr = window.devicePixelRatio || 1;
@@ -476,7 +519,7 @@ function drawVectorscope(
 
   const w = canvas.width;
   const h = canvas.height;
-  ctx.fillStyle = 'rgba(11, 14, 20, 0.35)';
+  ctx.fillStyle = isDark ? 'rgba(11, 17, 32, 0.42)' : 'rgba(248, 250, 255, 0.55)';
   ctx.fillRect(0, 0, w, h);
 
   const cx = w / 2;
@@ -484,7 +527,7 @@ function drawVectorscope(
   const radius = Math.min(w, h) * 0.43;
 
   // Crosshair & L/R axes
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+  ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.2)';
   ctx.lineWidth = dpr;
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -494,8 +537,8 @@ function drawVectorscope(
   ctx.lineTo(cx + radius, cy);
   ctx.stroke();
 
-  ctx.font = `${9 * dpr}px "JetBrains Mono", monospace`;
-  ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+  ctx.font = `600 ${9 * dpr}px "JetBrains Mono", monospace`;
+  ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.65)' : 'rgba(71, 85, 105, 0.75)';
   ctx.fillText('M', cx - 3 * dpr, cy - radius - 3 * dpr);
   ctx.fillText('L', cx - radius * 0.78, cy - radius * 0.68);
   ctx.fillText('R', cx + radius * 0.68, cy - radius * 0.68);
@@ -515,7 +558,9 @@ function drawVectorscope(
     if (i === 0) ctx.moveTo(x, y);
     else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = bypassOriginal ? 'rgba(148, 163, 184, 0.85)' : 'rgba(56, 189, 248, 0.85)';
+  ctx.strokeStyle = bypassOriginal
+    ? isDark ? 'rgba(148, 163, 184, 0.85)' : 'rgba(71, 85, 105, 0.85)'
+    : isDark ? 'rgba(56, 189, 248, 0.9)' : 'rgba(2, 132, 199, 0.9)';
   ctx.lineWidth = 1.4 * dpr;
   ctx.stroke();
 }

@@ -165,18 +165,20 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
 
   if (!analysis) {
     return (
-      <div className="rounded-xl border border-slate-800 bg-[#121620] p-12 text-center space-y-4">
-        <Sliders className="w-8 h-8 text-slate-500 mx-auto" />
+      <div className="studio-card rounded-xl border border-line bg-surface p-12 text-center space-y-4">
+        <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto">
+          <Sliders className="w-6 h-6 text-amber-700 dark:text-amber-400" />
+        </div>
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold text-slate-100">No Audio Loaded in Studio</h2>
-          <p className="text-sm text-slate-400 max-w-md mx-auto">
+          <h2 className="text-lg font-semibold text-ink">No Audio Loaded in Studio</h2>
+          <p className="text-sm text-ink-muted max-w-md mx-auto">
             Upload a mono or dual-mono track or choose a built-in mono test recording from the Dashboard to begin acoustic inspection and stereo conversion.
           </p>
         </div>
         <button
           type="button"
           onClick={onGoToDashboard}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-semibold text-sm shadow-sm transition-colors cursor-pointer"
         >
           Go to Dashboard
         </button>
@@ -275,18 +277,20 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
   return (
     <div className="space-y-5">
       {/* Acoustic Analysis Summary Strip */}
-      <section className="rounded-xl border border-slate-800 bg-[#121620] p-4 space-y-4">
+      <section className="studio-card rounded-xl border border-line bg-surface overflow-hidden">
+        <div className="h-1 w-full bg-gradient-to-r from-amber-500 via-rose-500 to-sky-500" />
+        <div className="p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-base font-semibold text-slate-100 truncate max-w-md">
+              <h2 className="text-base font-semibold text-ink truncate max-w-md">
                 {analysis.fileName}
               </h2>
-              <span className="text-xs font-mono text-amber-400">
+              <span className="text-xs font-mono text-amber-700 dark:text-amber-400">
                 {analysis.channelClassification}
               </span>
             </div>
-            <div className="text-xs font-mono text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="text-xs font-mono text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>{analysis.format} ({analysis.codec})</span>
               <span aria-hidden="true">·</span>
               <span>{(analysis.sampleRate / 1000).toFixed(1)} kHz</span>
@@ -312,25 +316,25 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
             <button
               type="button"
               onClick={onDownloadProject}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-slate-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface-elev hover:bg-well hover:border-emerald-500/50 text-ink-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               title="Save complete project (.aiss)"
             >
-              <Save className="w-3.5 h-3.5 text-emerald-400" />
+              <Save className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
               Save Project (.aiss)
             </button>
             <button
               type="button"
               onClick={() => projectImportInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-slate-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-line-strong bg-surface-elev hover:bg-well hover:border-amber-500/50 text-ink-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               title="Open saved .aiss project file (use Load Audio for audio tracks)"
             >
-              <FolderOpen className="w-3.5 h-3.5 text-amber-400" />
+              <FolderOpen className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
               Open Project (.aiss)
             </button>
             <button
               type="button"
               onClick={handleAutoEnhance}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Wand2 className="w-3.5 h-3.5" />
               Auto-Enhance
@@ -339,15 +343,15 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
               type="button"
               onClick={handleRequestAiAdvice}
               disabled={aiLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-slate-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sky-500/35 bg-sky-500/10 hover:bg-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
-              <Brain className="w-3.5 h-3.5 text-sky-400" />
+              <Brain className="w-3.5 h-3.5 text-sky-700 dark:text-sky-400" />
               {aiLoading ? 'Consulting AI...' : 'AI Advisor'}
             </button>
             <button
               type="button"
               onClick={onGoToExport}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Quality & Export</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -356,48 +360,48 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
         </div>
 
         {/* Measured Acoustic Metrics Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 pt-3 border-t border-slate-800/80 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 pt-3 border-t border-line text-xs">
           <div>
-            <div className="text-slate-400">Peak / True Peak</div>
-            <div className="font-mono text-slate-100 mt-0.5 tabular-nums">
+            <div className="text-ink-muted">Peak / True Peak</div>
+            <div className="font-mono text-ink mt-0.5 tabular-nums">
               {analysis.peakDb.toFixed(1)} / {analysis.truePeakDb.toFixed(1)} dB
             </div>
           </div>
           <div>
-            <div className="text-slate-400">RMS Level</div>
-            <div className="font-mono text-slate-100 mt-0.5 tabular-nums">
+            <div className="text-ink-muted">RMS Level</div>
+            <div className="font-mono text-ink mt-0.5 tabular-nums">
               {analysis.rmsDb.toFixed(1)} dBFS
             </div>
           </div>
           <div>
-            <div className="text-slate-400">Integrated Loudness</div>
-            <div className="font-mono text-slate-100 mt-0.5 tabular-nums">
+            <div className="text-ink-muted">Integrated Loudness</div>
+            <div className="font-mono text-ink mt-0.5 tabular-nums">
               {analysis.integratedLufs.toFixed(1)} LUFS
             </div>
           </div>
           <div>
-            <div className="text-slate-400">Loudness Range</div>
-            <div className="font-mono text-slate-100 mt-0.5 tabular-nums">
+            <div className="text-ink-muted">Loudness Range</div>
+            <div className="font-mono text-ink mt-0.5 tabular-nums">
               {analysis.lra.toFixed(1)} LU
             </div>
           </div>
           <div>
-            <div className="text-slate-400">Noise Floor Est.</div>
-            <div className="font-mono text-slate-100 mt-0.5 tabular-nums">
+            <div className="text-ink-muted">Noise Floor Est.</div>
+            <div className="font-mono text-ink mt-0.5 tabular-nums">
               {analysis.noiseFloorDb.toFixed(1)} dBFS
             </div>
           </div>
           <div>
-            <div className="text-slate-400">Stereo Correlation</div>
-            <div className="font-mono text-slate-100 mt-0.5 tabular-nums">
+            <div className="text-ink-muted">Stereo Correlation</div>
+            <div className="font-mono text-ink mt-0.5 tabular-nums">
               +{analysis.stereoCorrelation.toFixed(2)}
             </div>
           </div>
           <div>
-            <div className="text-slate-400">Clipping Guard</div>
+            <div className="text-ink-muted">Clipping Guard</div>
             <div
               className={`font-mono mt-0.5 flex items-center gap-1 ${
-                analysis.clippingDetected ? 'text-amber-400' : 'text-emerald-400'
+                analysis.clippingDetected ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'
               }`}
             >
               {analysis.clippingDetected ? (
@@ -416,16 +420,16 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
         </div>
 
         {/* Auto-Recommendation or AI Advisor Banner */}
-        <div className="pt-2 border-t border-slate-800/70 flex flex-col gap-2 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-slate-300">
+        <div className="pt-2 border-t border-line flex flex-col gap-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-ink-2">
             <span>
-              <strong className="text-amber-400 font-medium">Diagnostic Recommendation:</strong>{' '}
+              <strong className="text-amber-700 dark:text-amber-400 font-medium">Diagnostic Recommendation:</strong>{' '}
               {analysis.recommendedReason}
             </span>
           </div>
 
           {aiError && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-amber-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-3">
               <span>
                 AI Mastering Advisor temporarily busy: {aiError} All local stem separation, DSP modes, and Auto-Enhance tools remain active offline.
               </span>
@@ -433,7 +437,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleAutoEnhance}
-                  className="px-2.5 py-1 rounded border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-medium cursor-pointer"
+                  className="px-2.5 py-1 rounded border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-medium cursor-pointer"
                 >
                   Apply Local Auto-Enhance
                 </button>
@@ -452,14 +456,14 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
           {aiAdvice && (
             <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-sky-300 font-semibold">
+                <div className="text-sky-800 dark:text-sky-300 font-semibold">
                   AI Mastering Advisor · {aiAdvice.programType} · Suggested:{' '}
                   {MODE_DESCRIPTIONS[aiAdvice.recommendedMode]?.name}
                 </div>
-                <p className="text-slate-200 leading-relaxed">{aiAdvice.rationale}</p>
-                <p className="text-slate-400">{aiAdvice.masteringNotes}</p>
+                <p className="text-ink-2 leading-relaxed">{aiAdvice.rationale}</p>
+                <p className="text-ink-muted">{aiAdvice.masteringNotes}</p>
                 {aiAdvice.warnings.length > 0 && (
-                  <p className="text-amber-300 font-mono">
+                  <p className="text-amber-800 dark:text-amber-300 font-mono">
                     Notes: {aiAdvice.warnings.join(' · ')}
                   </p>
                 )}
@@ -474,17 +478,20 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
             </div>
           )}
         </div>
+        </div>
       </section>
 
       {/* Transport & A/B Comparison Bar */}
-      <section className="rounded-xl border border-slate-800 bg-[#121620] p-4 space-y-4">
+      <section className="studio-card rounded-xl border border-line bg-surface overflow-hidden">
+        <div className="h-0.5 w-full bg-gradient-to-r from-sky-500 via-violet-500 to-amber-500" />
+        <div className="p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Playback Controls */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={togglePlay}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-semibold text-xs shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               {isPlaying ? 'Pause' : 'Play Preview'}
@@ -493,7 +500,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
               type="button"
               onClick={handleStop}
               aria-label="Stop playback"
-              className="p-2 rounded-lg border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-slate-200 transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-line-strong bg-surface-elev hover:bg-well hover:border-amber-500/50 text-ink-2 transition-colors cursor-pointer"
             >
               <Square className="w-3.5 h-3.5" />
             </button>
@@ -502,23 +509,23 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
               onClick={toggleLoop}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 loopEnabled
-                  ? 'border-amber-500/60 bg-amber-500/15 text-amber-300'
-                  : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:bg-slate-800'
+                  ? 'border-amber-500/60 bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                  : 'border-line-strong bg-surface-elev text-ink-2 hover:bg-surface-elev'
               }`}
             >
               <Repeat className="w-3.5 h-3.5" />
               {loopEnabled ? `Loop ${formatTime(loopStart)}–${formatTime(loopEnd)}` : 'Loop Region'}
             </button>
-            <span className="font-mono text-xs text-slate-300 tabular-nums ml-2">
+            <span className="font-mono text-xs text-ink-2 tabular-nums ml-2">
               {formatTime(currentTime)} / {formatTime(analysis.duration)}
             </span>
           </div>
 
           {/* Real-Time A/B Toggle, L/R Channel Solo & Master Volume */}
           <div className="flex items-center gap-3 flex-wrap">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0B0E14] border border-slate-800">
-              <Volume2 className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-[11px] font-mono text-slate-400">Master</span>
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-inset border border-line">
+              <Volume2 className="w-3.5 h-3.5 text-ink-muted" />
+              <span className="text-[11px] font-mono text-ink-muted">Master</span>
               <input
                 type="range"
                 min={0}
@@ -529,12 +536,12 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 onChange={(e) => onChangeMasterVolume(Number(e.target.value) / 100)}
                 className="studio-slider w-20"
               />
-              <span className="text-[11px] font-mono text-amber-400 w-9 text-right tabular-nums">
+              <span className="text-[11px] font-mono text-amber-700 dark:text-amber-400 w-9 text-right tabular-nums">
                 {Math.round(masterVolume * 100)}%
               </span>
             </div>
 
-            <div className="inline-flex items-center p-1 rounded-lg bg-[#0B0E14] border border-slate-800 text-[11px]">
+            <div className="inline-flex items-center p-1 rounded-lg bg-inset border border-line text-[11px]">
               {(
                 [
                   ['left_solo', 'L Solo'],
@@ -549,7 +556,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                   className={`px-2 py-1 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     monitorMode === modeKey
                       ? 'bg-sky-500 text-slate-950 font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      : 'text-ink-muted hover:text-ink-2'
                   }`}
                   title="Audition Left, Stereo L+R, or Right channel independently"
                 >
@@ -559,14 +566,14 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
               ))}
             </div>
 
-            <div className="inline-flex items-center p-1 rounded-lg bg-[#0B0E14] border border-slate-800">
+            <div className="inline-flex items-center p-1 rounded-lg bg-inset border border-line">
               <button
                 type="button"
                 onClick={() => handleToggleBypass(true)}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   bypassOriginal
-                    ? 'bg-slate-700 text-white'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-slate-800 text-white dark:bg-slate-700 dark:text-white'
+                    : 'text-ink-muted hover:text-ink-2'
                 }`}
               >
                 A · Original Input
@@ -577,7 +584,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   !bypassOriginal
                     ? 'bg-amber-500 text-slate-950 font-semibold'
-                    : 'text-slate-400 hover:text-slate-200'
+                    : 'text-ink-muted hover:text-ink-2'
                 }`}
               >
                 B · AI Stereo Processed
@@ -606,13 +613,15 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
           isPlaying={isPlaying}
           bypassOriginal={bypassOriginal}
         />
+        </div>
       </section>
 
       {/* Enhancement Studio Control Rack */}
-      <section className="rounded-xl border border-slate-800 bg-[#121620] overflow-hidden">
+      <section className="studio-card rounded-xl border border-line bg-surface overflow-hidden">
+        <div className="h-0.5 w-full bg-gradient-to-r from-violet-500 via-sky-500 to-emerald-500" />
         {/* Rack Navigation Header */}
-        <div className="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0B0E14] border border-slate-800 overflow-x-auto">
+        <div className="px-4 py-3 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-surface-elev/40">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-inset border border-line overflow-x-auto">
             {(
               [
                 ['stems', 'Stems & Stereo Field'],
@@ -628,8 +637,8 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 onClick={() => setActiveTab(tabKey)}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
                   activeTab === tabKey
-                    ? 'bg-slate-800 text-amber-400'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-surface border border-line shadow-xs text-amber-700 dark:text-amber-400'
+                    : 'border border-transparent text-ink-muted hover:text-ink'
                 }`}
               >
                 {tabKey === 'stems' && <Layers className="w-3.5 h-3.5" />}
@@ -641,7 +650,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => onChangeProfile({ ...DEFAULT_PROFILE })}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset All Controls
@@ -680,7 +689,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
             <div className="space-y-6">
               {/* 5 Modes */}
               <div>
-                <h3 className="text-xs font-semibold text-slate-300 mb-3">
+                <h3 className="text-xs font-semibold text-ink-2 mb-3">
                   Select Mono-to-Stereo Conversion Engine Mode
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -695,19 +704,19 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                         className={`text-left rounded-lg border p-3.5 transition-colors flex flex-col justify-between gap-2 cursor-pointer ${
                           selected
                             ? 'border-amber-500 bg-amber-500/10'
-                            : 'border-slate-800 bg-[#0D1119] hover:border-slate-700'
+                            : 'border-line bg-well hover:border-line-strong'
                         }`}
                       >
                         <div>
-                          <div className="text-[11px] font-mono text-amber-400">{info.code}</div>
-                          <div className="text-sm font-semibold text-slate-100 mt-0.5">
+                          <div className="text-[11px] font-mono text-amber-700 dark:text-amber-400">{info.code}</div>
+                          <div className="text-sm font-semibold text-ink mt-0.5">
                             {info.name}
                           </div>
-                          <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                          <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">
                             {info.summary}
                           </p>
                         </div>
-                        <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-800/80 leading-snug">
+                        <p className="text-[11px] text-ink-soft pt-2 border-t border-line leading-snug">
                           {info.dspMechanism}
                         </p>
                       </button>
@@ -717,7 +726,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
               </div>
 
               {/* Precision Stereo Imaging Sliders */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 pt-4 border-t border-slate-800/80">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5 pt-4 border-t border-line">
                 <StudioSlider
                   label="Stereo Width"
                   value={profile.stereoWidth}
@@ -816,7 +825,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                   onChange={(checked) => updateField('hissHumRemoval', checked)}
                 >
                   <div className="flex items-center gap-2 mt-2">
-                    <span className="text-[11px] font-mono text-slate-400">Mains Freq:</span>
+                    <span className="text-[11px] font-mono text-ink-muted">Mains Freq:</span>
                     {([50, 60] as const).map((hz) => (
                       <button
                         key={hz}
@@ -825,7 +834,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                         className={`px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer ${
                           profile.humFrequency === hz
                             ? 'bg-amber-500 text-slate-950 font-semibold'
-                            : 'bg-slate-800 text-slate-300'
+                            : 'bg-surface-elev text-ink-2'
                         }`}
                       >
                         {hz} Hz
@@ -854,7 +863,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
           {activeTab === 'eq' && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-ink-muted">
                   10-Band Parametric Equalizer (−12 dB to +12 dB per band)
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -863,7 +872,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                       key={key}
                       type="button"
                       onClick={() => updateField('eqBands', [...preset.bands])}
-                      className="px-3 py-1 rounded-md border border-slate-700 bg-[#0D1119] hover:border-amber-500/50 text-xs text-slate-200 transition-colors cursor-pointer"
+                      className="px-3 py-1 rounded-md border border-line-strong bg-well hover:border-amber-500/50 text-xs text-ink-2 transition-colors cursor-pointer"
                     >
                       {preset.label}
                     </button>
@@ -877,9 +886,9 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                   return (
                     <div
                       key={label}
-                      className="rounded-lg border border-slate-800/80 bg-[#0D1119] p-3 flex flex-col items-center gap-3"
+                      className="rounded-lg border border-line bg-well p-3 flex flex-col items-center gap-3"
                     >
-                      <span className="text-[11px] font-mono text-amber-400 tabular-nums">
+                      <span className="text-[11px] font-mono text-amber-700 dark:text-amber-400 tabular-nums">
                         {val > 0 ? `+${val.toFixed(1)}` : val.toFixed(1)}
                       </span>
                       <div className="h-36 flex items-center justify-center">
@@ -898,7 +907,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                           className="studio-slider w-32 -rotate-90"
                         />
                       </div>
-                      <span className="text-[11px] font-mono text-slate-400">{label}</span>
+                      <span className="text-[11px] font-mono text-ink-muted">{label}</span>
                     </div>
                   );
                 })}
@@ -910,7 +919,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
             <div className="space-y-6">
               {/* 3 Required Mastering Presets */}
               <div className="space-y-2.5">
-                <h3 className="text-xs font-semibold text-slate-300">
+                <h3 className="text-xs font-semibold text-ink-2">
                   Mastering Style Presets
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -925,11 +934,11 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                         className={`text-left rounded-lg border p-3.5 transition-colors cursor-pointer ${
                           selected
                             ? 'border-amber-500 bg-amber-500/10'
-                            : 'border-slate-800 bg-[#0D1119] hover:border-slate-700'
+                            : 'border-line bg-well hover:border-line-strong'
                         }`}
                       >
-                        <div className="text-xs font-semibold text-slate-100">{preset.name}</div>
-                        <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                        <div className="text-xs font-semibold text-ink">{preset.name}</div>
+                        <p className="text-[11px] text-ink-muted mt-1 leading-relaxed">
                           {preset.description}
                         </p>
                       </button>
@@ -938,7 +947,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-4 border-t border-slate-800/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-4 border-t border-line">
                 <StudioSlider
                   label="Bass Enhancement"
                   value={profile.bassEnhancement}
@@ -981,7 +990,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-800/80">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-line">
                 <ToggleOption
                   title="EBU R128 Loudness Normalization"
                   description="Normalizes integrated program loudness to your target LUFS with -1.0 dBTP true-peak ceiling."
@@ -989,12 +998,12 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                   onChange={(checked) => updateField('loudnessNormEnabled', checked)}
                 />
 
-                <div className="rounded-lg border border-slate-800 bg-[#0D1119] p-4 space-y-2">
+                <div className="rounded-lg border border-line bg-well p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-200">
+                    <span className="text-xs font-semibold text-ink-2">
                       Processing Engine Quality Tier
                     </span>
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                   </div>
                   <div className="grid grid-cols-3 gap-2 pt-1">
                     {(
@@ -1010,8 +1019,8 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                         onClick={() => updateField('qualityMode', key)}
                         className={`px-2.5 py-2 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                           profile.qualityMode === key
-                            ? 'border-amber-500 bg-amber-500/15 text-amber-300'
-                            : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-slate-200'
+                            ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                            : 'border-line bg-inset text-ink-muted hover:text-ink-2'
                         }`}
                       >
                         {label}
@@ -1022,13 +1031,13 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
               </div>
 
               {/* Custom Mixing & Stem Routing Presets */}
-              <div className="rounded-lg border border-slate-800 bg-[#0D1119] p-4 space-y-3">
+              <div className="rounded-lg border border-line bg-well p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs font-semibold text-slate-200">
+                    <div className="text-xs font-semibold text-ink-2">
                       Custom Mixing & Stem Routing Presets
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-ink-muted">
                       Save your current mastering profile + L/R stem panning for instant recall across tracks.
                     </p>
                   </div>
@@ -1038,7 +1047,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                       value={presetNameInput}
                       onChange={(e) => setPresetNameInput(e.target.value)}
                       placeholder="Preset name (e.g. Bollywood Live)"
-                      className="rounded-lg border border-slate-700 bg-[#121620] px-3 py-1.5 text-xs text-slate-100 w-52 focus:outline-none focus:border-amber-500"
+                      className="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs text-ink w-52 focus:outline-none focus:border-amber-500"
                     />
                     <button
                       type="button"
@@ -1056,21 +1065,21 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                 </div>
 
                 {customPresets.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 border-t border-slate-800/80">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 border-t border-line">
                     {customPresets.map((cp) => (
                       <div
                         key={cp.id}
-                        className="rounded-md border border-slate-800 bg-[#121620] px-3 py-2 flex items-center justify-between gap-2"
+                        className="rounded-md border border-line bg-surface px-3 py-2 flex items-center justify-between gap-2"
                       >
                         <button
                           type="button"
                           onClick={() => onApplyCustomPreset(cp)}
                           className="text-left min-w-0 flex-1 cursor-pointer"
                         >
-                          <div className="text-xs font-medium text-slate-100 truncate hover:text-amber-300">
+                          <div className="text-xs font-medium text-ink truncate hover:text-amber-800 dark:text-amber-300">
                             {cp.name}
                           </div>
-                          <div className="text-[10px] font-mono text-slate-500">
+                          <div className="text-[10px] font-mono text-ink-soft">
                             {MODE_DESCRIPTIONS[cp.profile.mode]?.name} · {cp.stemRouting.length} stems
                           </div>
                         </button>
@@ -1078,7 +1087,7 @@ export const StudioWorkspace: React.FC<StudioWorkspaceProps> = ({
                           type="button"
                           onClick={() => onDeleteCustomPreset(cp.id)}
                           aria-label={`Delete preset ${cp.name}`}
-                          className="p-1 text-slate-500 hover:text-rose-400 cursor-pointer"
+                          className="p-1 text-ink-soft hover:text-rose-700 dark:text-rose-400 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1119,10 +1128,10 @@ const StudioSlider: React.FC<StudioSliderProps> = ({
   onChange,
 }) => {
   return (
-    <div className="rounded-lg border border-slate-800/80 bg-[#0D1119] p-3.5 space-y-2.5">
+    <div className="rounded-lg border border-line bg-well p-3.5 space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-200">{label}</span>
-        <span className="text-xs font-mono text-amber-400 tabular-nums">
+        <span className="text-xs font-medium text-ink-2">{label}</span>
+        <span className="text-xs font-mono text-amber-700 dark:text-amber-400 tabular-nums">
           {formatVal ? formatVal(value) : `${value}${unit}`}
         </span>
       </div>
@@ -1136,7 +1145,7 @@ const StudioSlider: React.FC<StudioSliderProps> = ({
         onChange={(e) => onChange(Number.parseFloat(e.target.value))}
         className="studio-slider w-full"
       />
-      <div className="text-[11px] text-slate-500">{hint}</div>
+      <div className="text-[11px] text-ink-soft">{hint}</div>
     </div>
   );
 };
@@ -1157,11 +1166,11 @@ const ToggleOption: React.FC<ToggleOptionProps> = ({
   children,
 }) => {
   return (
-    <div className="rounded-lg border border-slate-800 bg-[#0D1119] p-4 flex flex-col justify-between">
+    <div className="rounded-lg border border-line bg-well p-4 flex flex-col justify-between">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-xs font-semibold text-slate-200">{title}</div>
-          <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">{description}</p>
+          <div className="text-xs font-semibold text-ink-2">{title}</div>
+          <p className="text-[11px] text-ink-muted mt-1 leading-relaxed">{description}</p>
         </div>
         <button
           type="button"
@@ -1169,7 +1178,7 @@ const ToggleOption: React.FC<ToggleOptionProps> = ({
           aria-checked={checked}
           onClick={() => onChange(!checked)}
           className={`relative inline-flex h-5 w-9 shrink-0 rounded-full border transition-colors cursor-pointer ${
-            checked ? 'bg-amber-500 border-amber-400' : 'bg-slate-800 border-slate-700'
+            checked ? 'bg-amber-500 border-amber-400' : 'bg-surface-elev border-line-strong'
           }`}
         >
           <span

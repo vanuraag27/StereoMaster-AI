@@ -282,13 +282,14 @@ export const BatchView: React.FC<BatchViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Batch Controls Header */}
-      <section className="rounded-xl border border-slate-800 bg-[#121620] p-5 space-y-5">
+      <section className="studio-card relative overflow-hidden rounded-xl border border-line bg-surface p-5 pt-6 space-y-5">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-amber-500" />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">
+            <h2 className="text-lg font-semibold text-ink">
               Batch Mono-to-Stereo Processing Queue
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Queue multiple audio files with shared or per-track spatial profiles, automatic output naming, and resumable job control.
             </p>
           </div>
@@ -309,9 +310,9 @@ export const BatchView: React.FC<BatchViewProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-slate-100 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-sky-500/35 bg-sky-500/10 hover:bg-sky-500/15 text-sky-800 dark:text-sky-200 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <FolderPlus className="w-4 h-4 text-amber-400" />
+              <FolderPlus className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               Add Files to Queue
             </button>
 
@@ -320,7 +321,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                 type="button"
                 disabled={queue.length === 0}
                 onClick={runQueue}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-semibold text-xs transition-all disabled:opacity-40 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Play className="w-4 h-4" />
                 {queue.some((q) => q.status === 'paused') ? 'Resume Batch' : 'Start Batch Processing'}
@@ -339,13 +340,13 @@ export const BatchView: React.FC<BatchViewProps> = ({
         </div>
 
         {/* Batch Format & Naming Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-800/80 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pt-4 border-t border-line text-xs">
           <div>
-            <label className="block text-slate-400 mb-1.5">Default Output Format</label>
+            <label className="block text-ink-muted mb-1.5">Default Output Format</label>
             <select
               value={batchFormat}
               onChange={(e) => setBatchFormat(e.target.value as OutputFormat)}
-              className="w-full rounded-lg border border-slate-700 bg-[#0D1119] px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-amber-500"
+              className="w-full rounded-lg border border-line-strong bg-well px-3 py-2 text-ink font-mono focus:outline-none focus:border-amber-500"
             >
               {FORMAT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -355,11 +356,11 @@ export const BatchView: React.FC<BatchViewProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-slate-400 mb-1.5">Sample Rate</label>
+            <label className="block text-ink-muted mb-1.5">Sample Rate</label>
             <select
               value={batchSampleRate}
               onChange={(e) => setBatchSampleRate(Number(e.target.value) as SampleRateOption)}
-              className="w-full rounded-lg border border-slate-700 bg-[#0D1119] px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-amber-500"
+              className="w-full rounded-lg border border-line-strong bg-well px-3 py-2 text-ink font-mono focus:outline-none focus:border-amber-500"
             >
               {RATE_OPTIONS.map((sr) => (
                 <option key={sr} value={sr}>
@@ -369,19 +370,19 @@ export const BatchView: React.FC<BatchViewProps> = ({
             </select>
           </div>
           <div>
-            <label className="block text-slate-400 mb-1.5">Output Naming Suffix</label>
+            <label className="block text-ink-muted mb-1.5">Output Naming Suffix</label>
             <input
               type="text"
               value={batchSuffix}
               onChange={(e) => setBatchSuffix(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-[#0D1119] px-3 py-2 text-slate-200 font-mono focus:outline-none focus:border-amber-500"
+              className="w-full rounded-lg border border-line-strong bg-well px-3 py-2 text-ink font-mono focus:outline-none focus:border-amber-500"
             />
           </div>
           <div className="flex items-end gap-2">
             <button
               type="button"
               onClick={applyGlobalExportSettings}
-              className="w-full px-3 py-2 rounded-lg border border-slate-700 bg-[#0D1119] hover:border-amber-500/60 text-slate-200 font-medium transition-colors cursor-pointer"
+              className="w-full px-3 py-2 rounded-lg border border-line-strong bg-well hover:border-amber-500/70 text-ink font-medium transition-colors cursor-pointer"
             >
               Apply to Queued Items
             </button>
@@ -390,16 +391,16 @@ export const BatchView: React.FC<BatchViewProps> = ({
       </section>
 
       {/* Queue Table */}
-      <section className="rounded-xl border border-slate-800 bg-[#121620] overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between text-xs">
-          <span className="font-mono text-slate-400 tabular-nums">
+      <section className="studio-card rounded-xl border border-line bg-surface overflow-hidden">
+        <div className="px-4 py-3 border-b border-line bg-well/50 flex items-center justify-between text-xs">
+          <span className="font-mono text-ink-muted tabular-nums">
             {queue.length} queued · {completedCount} completed
           </span>
           {queue.length > 0 && (
             <button
               type="button"
               onClick={() => onUpdateQueue((prev) => prev.filter((q) => q.status !== 'completed' && q.status !== 'cancelled'))}
-              className="text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              className="text-ink-muted hover:text-ink transition-colors cursor-pointer"
             >
               Clear Finished
             </button>
@@ -408,8 +409,8 @@ export const BatchView: React.FC<BatchViewProps> = ({
 
         {queue.length === 0 ? (
           <div className="p-10 text-center space-y-2">
-            <p className="text-sm font-medium text-slate-300">Batch Queue is Empty</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-sm font-medium text-ink-2">Batch Queue is Empty</p>
+            <p className="text-xs text-ink-muted">
               Click "Add Files to Queue" or drag multiple audio files on the Dashboard to batch process them.
             </p>
           </div>
@@ -417,7 +418,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-slate-800 text-slate-400 font-mono">
+                <tr className="border-b border-line text-ink-muted font-mono bg-well/40">
                   <th className="py-2.5 px-4 font-medium">Track</th>
                   <th className="py-2.5 px-4 font-medium">Spatial Profile</th>
                   <th className="py-2.5 px-4 font-medium">Format</th>
@@ -425,14 +426,14 @@ export const BatchView: React.FC<BatchViewProps> = ({
                   <th className="py-2.5 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-line">
                 {queue.map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-800/25">
+                  <tr key={item.id} className="hover:bg-well/50 transition-colors">
                     <td className="py-3 px-4">
-                      <div className="font-medium text-slate-200 truncate max-w-xs">
+                      <div className="font-medium text-ink truncate max-w-xs">
                         {item.fileName}
                       </div>
-                      <div className="text-[11px] font-mono text-slate-500 tabular-nums">
+                      <div className="text-[11px] font-mono text-ink-soft tabular-nums">
                         {(item.fileSize / (1024 * 1024)).toFixed(2)} MB
                         {item.analysis ? ` · ${item.analysis.channelClassification}` : ''}
                       </div>
@@ -442,7 +443,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                         disabled={item.status === 'processing' || item.status === 'completed'}
                         value={item.useCustomProfile ? item.profile.mode : studioProfile.mode}
                         onChange={(e) => updateItemMode(item.id, e.target.value as ConversionMode)}
-                        className="rounded border border-slate-700 bg-[#0D1119] px-2.5 py-1 text-slate-200 text-xs focus:outline-none focus:border-amber-500"
+                        className="rounded border border-line-strong bg-well px-2.5 py-1 text-ink text-xs focus:outline-none focus:border-amber-500"
                       >
                         {(Object.keys(MODE_DESCRIPTIONS) as ConversionMode[]).map((m) => (
                           <option key={m} value={m}>
@@ -451,7 +452,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                         ))}
                       </select>
                     </td>
-                    <td className="py-3 px-4 font-mono text-slate-300">
+                    <td className="py-3 px-4 font-mono text-ink-2">
                       {item.exportConfig.format.toUpperCase()} · {(item.exportConfig.sampleRate / 1000).toFixed(1)} kHz
                     </td>
                     <td className="py-3 px-4 min-w-[200px]">
@@ -459,32 +460,32 @@ export const BatchView: React.FC<BatchViewProps> = ({
                         <span
                           className={
                             item.status === 'completed'
-                              ? 'text-emerald-400'
+                              ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
                               : item.status === 'error' || item.status === 'cancelled'
-                              ? 'text-rose-400'
+                              ? 'text-rose-700 dark:text-rose-400 font-semibold'
                               : item.status === 'processing' || item.status === 'analyzing'
-                              ? 'text-amber-400'
-                              : 'text-slate-400'
+                              ? 'text-amber-700 dark:text-amber-400 font-semibold'
+                              : 'text-ink-muted'
                           }
                         >
                           {item.status.toUpperCase()}
                         </span>
-                        <span className="text-slate-400 tabular-nums">{item.progress}%</span>
+                        <span className="text-ink-muted tabular-nums">{item.progress}%</span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                      <div className="h-1.5 rounded-full bg-inset overflow-hidden border border-line">
                         <div
                           className={`h-full transition-[width] duration-200 ${
                             item.status === 'completed'
                               ? 'bg-emerald-500'
                               : item.status === 'error'
                               ? 'bg-rose-500'
-                              : 'bg-amber-500'
+                              : 'bg-gradient-to-r from-amber-500 to-orange-500'
                           }`}
                           style={{ width: `${item.progress}%` }}
                         />
                       </div>
                       {item.error && (
-                        <div className="text-[11px] text-rose-400 mt-1">{item.error}</div>
+                        <div className="text-[11px] text-rose-700 dark:text-rose-400 mt-1">{item.error}</div>
                       )}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -504,7 +505,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                                 );
                               });
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 font-medium whitespace-nowrap cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/25 font-medium whitespace-nowrap cursor-pointer"
                           >
                             <Download className="w-3.5 h-3.5" />
                             Download
@@ -524,7 +525,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                               );
                             }}
                             title="Re-queue"
-                            className="p-1.5 text-slate-400 hover:text-amber-400 cursor-pointer"
+                            className="p-1.5 text-ink-muted hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                           </button>
@@ -534,7 +535,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                             type="button"
                             onClick={() => cancelItem(item.id)}
                             title="Cancel job"
-                            className="p-1.5 text-slate-400 hover:text-rose-400 cursor-pointer"
+                            className="p-1.5 text-ink-muted hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer"
                           >
                             <XCircle className="w-3.5 h-3.5" />
                           </button>
@@ -543,7 +544,7 @@ export const BatchView: React.FC<BatchViewProps> = ({
                           type="button"
                           onClick={() => removeItem(item.id)}
                           title="Remove from queue"
-                          className="p-1.5 text-slate-500 hover:text-slate-300 cursor-pointer"
+                          className="p-1.5 text-ink-soft hover:text-ink cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

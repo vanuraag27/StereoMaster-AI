@@ -1,17 +1,86 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-elev: var(--app-surface-elev);
+  --color-well: var(--app-well);
+  --color-inset: var(--app-inset);
+  --color-line: var(--app-line);
+  --color-line-strong: var(--app-line-strong);
+  --color-ink: var(--app-ink);
+  --color-ink-2: var(--app-ink-2);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-ink-soft: var(--app-ink-soft);
+}
+
 @layer base {
   :root {
     --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Mode — Daylight Mastering Suite */
+    --app-canvas: #F2F6FC;
+    --app-surface: #FFFFFF;
+    --app-surface-elev: #F8FAFF;
+    --app-well: #EAF0F8;
+    --app-inset: #E2EAF5;
+    --app-line: #D4DFEE;
+    --app-line-strong: #B6C6DF;
+    --app-ink: #0F172A;
+    --app-ink-2: #334155;
+    --app-ink-muted: #52647D;
+    --app-ink-soft: #64748B;
+
+    --slider-track: #CBD5E1;
+    --scroll-track: #E2EAF5;
+    --scroll-thumb: #64748B;
+    --scroll-thumb-hover: #D97706;
+    --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(30, 58, 138, 0.04);
+    color-scheme: light;
+  }
+
+  .dark {
+    /* Dark Mode — Midnight Studio Console */
+    --app-canvas: #090E1A;
+    --app-surface: #11182A;
+    --app-surface-elev: #172138;
+    --app-well: #0D1322;
+    --app-inset: #070B14;
+    --app-line: #22304B;
+    --app-line-strong: #33476B;
+    --app-ink: #F1F5F9;
+    --app-ink-2: #CBD5E1;
+    --app-ink-muted: #94A3B8;
+    --app-ink-soft: #7586A2;
+
+    --slider-track: #253452;
+    --scroll-track: #131C30;
+    --scroll-thumb: #7A91B2;
+    --scroll-thumb-hover: #F59E0B;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.2);
+    color-scheme: dark;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0B0E14;
-    color: #E6EDF3;
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+    background-image:
+      radial-gradient(900px 420px at 8% -5%, rgba(245, 158, 11, 0.11), transparent 65%),
+      radial-gradient(820px 460px at 94% 0%, rgba(14, 165, 233, 0.12), transparent 62%),
+      radial-gradient(760px 420px at 52% 108%, rgba(139, 92, 246, 0.08), transparent 68%);
+    background-attachment: fixed;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(960px 460px at 6% -6%, rgba(245, 158, 11, 0.11), transparent 62%),
+      radial-gradient(900px 500px at 95% -2%, rgba(56, 189, 248, 0.13), transparent 60%),
+      radial-gradient(780px 440px at 52% 105%, rgba(139, 92, 246, 0.11), transparent 66%);
   }
 
   h1, h2, h3, .font-display {
@@ -22,6 +91,10 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+}
+
+.studio-card {
+  box-shadow: var(--card-shadow);
 }
 
 /* Custom studio range sliders */
@@ -35,7 +108,7 @@ input[type="range"].studio-slider {
 input[type="range"].studio-slider::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: #232A3B;
+  background: var(--slider-track);
 }
 
 input[type="range"].studio-slider::-webkit-slider-thumb {
@@ -62,21 +135,35 @@ input[type="range"].studio-slider:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
 }
 
-/* Subtle studio scrollbars */
+/* High-contrast studio scrollbars */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+}
+
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0E14;
+  background: var(--scroll-track);
+  border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232A3B;
-  border-radius: 4px;
+  background: var(--scroll-thumb);
+  border-radius: 5px;
+  border: 2px solid var(--scroll-track);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scroll-track);
 }
