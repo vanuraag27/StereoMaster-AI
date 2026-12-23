@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { AudioLines, Clock, FileAudio, Play, Upload } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AudioLines, BookOpen, Clock, FileAudio, Info, Play, Upload, X } from 'lucide-react';
 import type { HistoryProjectEntry, SampleTrackInfo } from '../types/audio';
 import { MODE_DESCRIPTIONS } from '../types/audio';
 
@@ -13,6 +13,66 @@ interface DashboardViewProps {
   onClearHistory: () => void;
 }
 
+const USER_MANUAL_STEPS: Array<{ title: string; points: string[] }> = [
+  {
+    title: '1. Load a Song',
+    points: [
+      'Click Load Audio in the top bar (or drag and drop a file onto the Dashboard) to upload a track.',
+      'Supported formats: MP3, WAV, FLAC, AAC, M4A, OGG, WMA, AIFF, and OPUS.',
+      'You can also open any track from the Built-In Mono Test Library below to try the studio right away.',
+      'Selecting multiple files at once automatically sends them to the Batch Queue.',
+    ],
+  },
+  {
+    title: '2. Scan the Full Song & Separate Stems',
+    points: [
+      'When a track opens in the Studio, the app scans the full song before splitting channels—measuring vocalist start/stop times and instrument durations so voices stay smooth instead of jumping between left and right.',
+      'Click Separate Into Instrument Stems to create independent channels for Vocals (or Vocalist 1 and Vocalist 2 in duets), Backing Vocals, Tabla, Drum Kit, Bass Guitar, Acoustic Guitar, Electric Guitar, Piano / Keyboard, Flute, Violin / Strings, and Background Instruments.',
+    ],
+  },
+  {
+    title: '3. Set Up Solo or Duet Vocal Routing',
+    points: [
+      'Auto / Solo / Duet Toggle: Leave on Auto to detect solo vocals (centered in both channels) or duets (each singer placed on their own side). Switch manually to Solo or Duet anytime.',
+      'Confidence Readout: Shows how confident the detector is based on pitch separation and clarity.',
+      'L/R Separation Width: Adjust how wide Vocalist 1 and Vocalist 2 sit in the stereo field.',
+      'Swap L / R: Flip which vocalist plays on the left versus the right channel.',
+      'Center-Blend Overlaps: When ON, lines where both vocalists sing together blend gently toward the center.',
+    ],
+  },
+  {
+    title: '4. Fine-Tune the Mix & Preview',
+    points: [
+      'Use the Studio mixer to adjust each stem’s volume, pan, stereo width, EQ, reverb, delay, noise reduction, enhancement, Mute, Solo, or Phase.',
+      'Replace an individual stem with your own audio file, or click the download icon on any stem to export it alone.',
+      'Monitor Left, Right, or Both channels and adjust Master Volume while listening in real time.',
+      'Save custom presets, or use the optional AI Mastering Advisor (if a Gemini API key is configured) for measurement-based suggestions. All core separation and mixing tools work without an API key.',
+    ],
+  },
+  {
+    title: '5. Convert Multiple Files in Bulk (Batch Queue)',
+    points: [
+      'Open the Batch Queue tab (or select multiple tracks via Load Audio).',
+      'Choose your output format, sample rate, and filename suffix, apply them to the queue, and run batch conversion to process multiple mono tracks to stereo in sequence.',
+    ],
+  },
+  {
+    title: '6. Export Your Finished Stereo Audio',
+    points: [
+      'Click Quality & Export inside the Studio (or open the Export tab).',
+      'Export the full Stereo Mix, Left Channel only, Right Channel only, or an individual Stem.',
+      'Choose WAV (16-bit / 24-bit / 32-bit float), MP3 (192 / 256 / 320 kbps), or FLAC and your sample rate, then start the export and download your file.',
+    ],
+  },
+  {
+    title: '7. Save & Reopen Your Work (.aiss Projects)',
+    points: [
+      'Click Save Project (.aiss) to save your mixer settings, vocal routing choices, presets, and processing profile to a compact file.',
+      'Click Open Project (.aiss) later to restore your session settings. Because hosted servers clear temporary uploaded and exported audio files when they restart, always download your finished exports and keep your .aiss files.',
+    ],
+  },
+];
+
 export const DashboardView: React.FC<DashboardViewProps> = ({
   samples,
   history,
@@ -23,7 +83,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onClearHistory,
 }) => {
   const [dragOver, setDragOver] = useState(false);
+  const [showManual, setShowManual] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!showManual) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowManual(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showManual]);
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -79,7 +154,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="text-xs font-mono text-slate-400">
               MP3 · WAV · FLAC · AAC · M4A · OGG · WMA · AIFF · OPUS
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowManual(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-slate-700 bg-slate-900/70 hover:border-amber-500/60 hover:bg-slate-800/80 text-slate-200 font-medium text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-amber-400" />
+                How to Use
+              </button>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -246,6 +329,90 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         )}
       </section>
+
+      {/* How to Use User Manual Modal */}
+      {showManual && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="how-to-use-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowManual(false);
+          }}
+        >
+          <div className="w-full max-w-3xl max-h-[85vh] rounded-xl border border-slate-700 bg-[#121620] shadow-2xl flex flex-col overflow-hidden">
+            {/* Modal Header */}
+            <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4 bg-[#0B0E14]/90 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                  <BookOpen className="w-4 h-4 text-amber-400" />
+                </div>
+                <div className="min-w-0">
+                  <h2 id="how-to-use-title" className="text-base font-semibold text-slate-50 truncate">
+                    How to Use StereoMaster AI
+                  </h2>
+                  <p className="text-xs text-slate-400 truncate">
+                    Quick user manual for mono-to-stereo conversion, duet routing, mixing, and export
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowManual(false)}
+                aria-label="Close user manual"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="px-6 py-5 overflow-y-auto space-y-5 text-sm">
+              <p className="text-xs text-slate-300 leading-relaxed">
+                StereoMaster AI converts old mono or dual-mono songs into balanced stereo mixes, separates recordings into mixable instrument and vocal stems, and supports smooth solo or duet vocal routing—all right in your browser.
+              </p>
+
+              <div className="space-y-4">
+                {USER_MANUAL_STEPS.map((section) => (
+                  <div
+                    key={section.title}
+                    className="rounded-lg border border-slate-800 bg-[#0B0E14]/60 p-4 space-y-2"
+                  >
+                    <h3 className="text-sm font-semibold text-amber-400">{section.title}</h3>
+                    <ul className="space-y-1.5 list-disc list-inside text-xs text-slate-300 leading-relaxed">
+                      {section.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 flex items-start gap-3">
+                <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <div className="text-xs font-semibold text-amber-300">Good to Know</div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Mono-to-stereo separation and duet splitting are acoustic estimates, not the original separate studio multitrack tapes. On dense or vintage recordings, light instrument bleed or slight handoff shifts on fast overlapping entrances can still occur.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-3.5 border-t border-slate-800 bg-[#0B0E14]/90 flex items-center justify-end gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowManual(false)}
+                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors cursor-pointer"
+              >
+                Got It
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
