@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: stereomaster-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      # Optional: add GEMINI_API_KEY in the Render dashboard only if you use AI Mastering Advice.

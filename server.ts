@@ -5,7 +5,6 @@ import http from 'http';
 import multer from 'multer';
 import path from 'path';
 import crypto from 'crypto';
-import { createServer as createViteServer } from 'vite';
 import {
   EXPORTS_DIR,
   PREVIEWS_DIR,
@@ -31,7 +30,10 @@ import {
 import { generateAiMasteringAdvice } from './server/geminiAdvisor.ts';
 import type { AudioAnalysis, ExportConfig, ProcessingProfile, StemChannel } from './src/types/audio.ts';
 
-const PORT = 3000;
+const PORT =
+  process.env.NODE_ENV === 'production' && (process.env.RENDER === 'true' || !process.env.K_SERVICE)
+    ? Number(process.env.PORT) || 3000
+    : 3000;
 const ALLOWED_EXTS = new Set([
   '.mp3',
   '.wav',
@@ -161,6 +163,7 @@ const upload = multer({
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '5mb' }));
 
   // Generate sample test audio tracks in the background at startup
@@ -794,6 +797,7 @@ async function startServer() {
     if (hmrDisabled) {
       process.env.DISABLE_HMR = 'true';
     }
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: hmrDisabled
         ? { middlewareMode: true, hmr: false, ws: false, watch: null }
